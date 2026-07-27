@@ -4,11 +4,11 @@ The application emphasizes secure authentication, user-friendly interfaces, and 
 
 Fearures
 
-Role-based Authentication for Student & Teacher
-Separate Dashboards for Students and Teachers
-Post and View Doubts
-Answer Doubts
-Accept answer of doubt given by teacher or student
-Secure Session Management
-Responsive User Interface
-MongoDB Database Integration
+- Role-based Authentication for Student & Teacher
+- Separate Dashboards for Students and Teachers
+- Post and View Doubts
+- Answer Doubts
+- Accept answer of doubt given by teacher or student
+- Secure Session Management
+- Responsive User Interface
+- MongoDB Database Integration
