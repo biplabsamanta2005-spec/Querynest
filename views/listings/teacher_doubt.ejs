@@ -1,0 +1,28 @@
+<% layout("/layouts/boilerplate.ejs"); %>
+
+<div class="card  mb-3 ">
+            <%for(let doubt of doubts){%>
+                <div class=" container card-body">
+                    <div>
+                        <div class="doubt-title mb-2">
+                            <div class="doubt-title-text"><h4><a href="/doubts/<%=doubt._id%>"><%=doubt.title%></a></h4></div>
+                            <span class="<%= doubt.status === 'resolved' ? 'badge-resolved' : 'badge-open' %>"><%=doubt.status%></span>
+                        </div>
+                        <p><%=doubt.description%></p>
+                        <div class="doubt-meta mt-1">
+                            <span><i class="fa-solid fa-user"></i>&nbsp;<%=doubt.postedBy.name %></span>
+                            <span><i class="fa-solid fa-comment" style="color: rgb(182, 186, 182);"></i>&nbsp;<%= doubt.answers.length %> answers</span>
+                            <span><i class="fa-solid fa-eye"></i>&nbsp;<%=doubt.views%> views</span>
+                        </div>
+                        <div class="mt-2">
+                             <a href="/doubts/<%= doubt._id %>"
+                               class="btn btn-sm btn-outline-success">
+                                Answer this
+                                </a>
+                            </div>
+                    </div>
+                </div> 
+                <div class="mb-3"><hr></div>
+
+            <%}%>
+        </div>

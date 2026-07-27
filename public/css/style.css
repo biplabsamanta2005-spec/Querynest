@@ -1,0 +1,271 @@
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.container{
+    flex: 1;
+}
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+/* Footer Styling */
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+.f-info-links a:hover{
+    text-decoration:underline;
+}
+.f-info-links, .f-info-socials, .f-info-brand{
+    width:100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.f-info-socials i{
+    margin-left: 1rem;
+    font-size: 1.2rem;
+}
+.f-info{
+    text-align: center;
+    background-color: #ebebeb;
+    height: 8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+}
+/* Doubts */
+.doubt-title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+}
+.doubt-title-text h4 a{
+    text-decoration: none;
+    color: black;
+}
+.doubt-status{
+    border: 2px solid black;
+    padding: 0.01rem 0.8rem;
+    border-radius: 2rem;
+}
+.badge-resolved {
+    background-color: #E1F5EE;
+    color: #0F6E56;
+    padding: 0.05rem 0.8rem;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.badge-open {
+    background-color: #FAEEDA;
+    color: #854F0B;
+    padding: 0.05rem 0.8rem;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.tag-badge {
+    background-color: #F0F0F0;
+    color: #333333;
+    padding: 0.05rem 0.8rem;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-right: 5px;
+}
+.doubt-meta {
+    display: flex;
+    align-items: center;
+    
+    gap: 10px;
+}
+.answer-card {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.answer-accepted {
+    border-left: 4px solid #1D9E75;  /* green left border for accepted */
+    background-color: #E1F5EE;
+}
+
+.main-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.sidebar-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.sidebar-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.tip-list {
+    padding-left: 1.2rem;
+    font-size: 13px;
+    color: #555;
+    line-height: 2;
+}
+
+.code-area {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 13px;
+    background: #f8f9fa;
+}
+
+.subject-list li {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.subject-list li a {
+    text-decoration: none;
+    color: #444;
+}
+
+.subject-list li a:hover {
+    color: #1D9E75;
+}
+
+.welcome-banner {
+    background: #E1F5EE;
+    border: 1px solid #9FE1CB;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.stat-sub {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+}
+
+.doubt-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+}
+
+.doubt-card:hover {
+    border-color: #1D9E75;
+}
+
+.urgent-card {
+    border-left: 4px solid #E24B4A;  /* red left border for urgent */
+}
+
+.doubt-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.doubt-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.doubt-link:hover h5 {
+    color: #1D9E75;
+}
+
+.doubt-desc {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.badge-urgent {
+    background: #FCEBEB;
+    color: #A32D2D;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.teacher-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #E1F5EE;
+    color: #0F6E56;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.rep-badge {
+    background: #E1F5EE;
+    color: #0F6E56;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.progress-wrap {
+    height: 5px;
+    background: #f0f0f0;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #1D9E75;
+    border-radius: 3px;
+}
+
+.answer-text{
+    white-space: pre-wrap;
+    line-height: 1.7;
+}

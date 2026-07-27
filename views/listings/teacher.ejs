@@ -1,0 +1,255 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+    <div class="row mt-3">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="col-2">
+            <div class="sidebar-card">
+                <h6 class="sidebar-title">Navigation</h6>
+                <ul class="list-unstyled subject-list">
+                    <li><a href="/teacher/dashboard" class="active-link">Dashboard</a></li>
+                    <li><a href="/doubts">All Doubts</a></li>
+                    <li><a href="/teacher/answered">My Answers</a></li>
+                    <li><a href="/teacher/profile">My Profile</a></li>
+                </ul>
+            </div>
+ 
+            <div class="sidebar-card mt-3">
+                <h6 class="sidebar-title">Filter by Subject</h6>
+                <ul class="list-unstyled subject-list">
+                    <li><a href="/teacher/dashboard?subject=Node.js">Node.js</a></li>
+                    <li><a href="/teacher/dashboard?subject=MongoDB">MongoDB</a></li>
+                    <li><a href="/teacher/dashboard?subject=React">React</a></li>
+                    <li><a href="/teacher/dashboard?subject=DBMS">DBMS</a></li>
+                    <li><a href="/teacher/dashboard?subject=OS">OS</a></li>
+                    <li><a href="/teacher/dashboard?subject=DSA">DSA</a></li>
+                </ul>
+
+            </div>
+
+            <div class="sidebar-card mt-3">
+                <h6 class="sidebar-title">Filter by Status</h6>
+                <ul class="list-unstyled subject-list">
+                    <li><a href="/teacher/dashboard?status=open">🟠 Open</a></li>
+                    <li><a href="/teacher/dashboard?status=resolved">🟢 Resolved</a></li>
+                    <li><a href="/teacher/dashboard?status=urgent">🔥 Urgent</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-8">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner mb-4">
+                <div>
+                    <h4 class="mb-1"> Welcome back, <%= currUser.name %>
+                    </h4>
+                    <p class="text-muted mb-0" style="font-size:14px">You have
+                        <strong style="color:#E24B4A">
+                            <%= urgentDoubts %>
+                        </strong>
+                        urgent unanswered doubts waiting
+                    </p>
+                </div>
+                <a href="/doubts?priority=urgent&status=open" class="btn btn-sm btn-danger">View urgent</a>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="row mb-4">
+                <div class="col-3">
+                    <div class="stat-card">
+                        <div class="stat-label">Total doubts</div>
+                        <div class="stat-value">
+                            <%= totalDoubts %>
+                        </div>
+                        <div class="stat-sub">in the portal</div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="stat-card">
+                        <div class="stat-label">Unanswered</div>
+                        <div class="stat-value text-danger">
+                            <%= unansweredDoubts %>
+                        </div>
+                        <div class="stat-sub">need your help</div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="stat-card">
+                        <div class="stat-label">My answers</div>
+                        <div class="stat-value text-success">
+                            <%= myAnswers %>
+                        </div>
+                        <div class="stat-sub">answers given</div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="stat-card">
+                        <div class="stat-label">Accepted</div>
+                        <div class="stat-value" style="color:#1D9E75">
+                            <%= acceptedAnswers %>
+                        </div>
+                        <div class="stat-sub">answers accepted</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Urgent Doubts -->
+            <% if(urgentUnanswered.length> 0) { %>
+                <div class="section-heading d-flex align-items-center justify-content-between mb-2">
+                    <h5 class="mb-0">Urgent — needs immediate answer</h5>
+                    <span class="badge bg-danger">
+                        <%= urgentUnanswered.length %>
+                    </span>
+                </div>
+
+                <% for(let doubt of urgentUnanswered) { %>
+                    <div class="doubt-card urgent-card mb-3">
+                        <div class="doubt-title-row">
+                            <a href="/doubts/<%= doubt._id %>" class="doubt-link">
+                                <h5 class="mb-1">
+                                    <%= doubt.title %>
+                                </h5>
+                            </a>
+                            <span class="badge-urgent">Urgent</span>
+                        </div>
+
+                        <p class="doubt-desc">
+                            <%= doubt.description.substring(0,120) %>...
+                        </p>
+            
+
+                        <div class="doubt-meta">
+                            <span><i class="fa-solid fa-user"></i>
+                                <%= doubt.postedBy ? doubt.postedBy.name : "Unknown" %>
+                            </span>
+                            <span><i class="fa-solid fa-book"></i>
+                                <%= doubt.subject %>
+                            </span>
+                            <span><i class="fa-solid fa-clock"></i>
+                                <%= doubt.createdAt.toDateString() %>
+                            </span>
+                            <span><i class="fa-solid fa-comment"></i>
+                                <%= doubt.answers.length %> answers
+                            </span>
+                        </div>
+
+                        <div class="mt-2">
+                            <a href="/doubts/<%= doubt._id %>" class="btn btn-sm btn-success">Answer now</a>
+                        </div>
+
+                    </div>
+
+                    <% } %>
+                        <hr class="my-4">
+                        <% } %>
+                            <!-- Open Doubts -->
+                            <div class="section-heading d-flex align-items-center justify-content-between mb-3">
+                                <h5 class="mb-0">Open doubts — unanswered</h5>
+                                <span class="badge bg-warning text-dark">
+                                    <%= openDoubts.length %> open
+                                </span>
+                            </div>
+                            <% if(openDoubts.length===0) { %>
+                                <div class="empty-state text-center py-5">
+                                    <p style="font-size:32px">🎉</p>
+                                    <p class="text-muted">All doubts are answered! Great work.</p>
+                                </div>
+
+                                <% } else { %>
+                                    <% for(let doubt of openDoubts) { %>
+                                        <div class="doubt-card mb-3">
+                                            <div class="doubt-title-row">
+                                                <a href="/doubts/<%= doubt._id %>" class="doubt-link">
+                                                    <h5 class="mb-1">
+                                                        <%= doubt.title %>
+                                                    </h5>
+                                                </a>
+                                                <span class="badge-open">
+                                                    <%= doubt.status %>
+                                                </span>
+                                            </div>
+                                            <p class="doubt-desc">
+                                                <%= doubt.description.substring(0,120) %>...
+                                            </p>
+                                            
+                                            <div class="doubt-meta">
+                                                <span>
+                                                    <i class="fa-solid fa-user"></i>
+                                                    <%= doubt.postedBy ? doubt.postedBy.name : "Unknown" %>
+                                                </span>
+                                                <span><i class="fa-solid fa-book"></i>
+                                                    <%= doubt.subject %>
+                                                </span>
+                                                <span><i class="fa-solid fa-graduation-cap"></i>Sem <%= doubt.semester%>
+                                                </span>
+                                                <span><i class="fa-solid fa-clock"></i>
+                                                    <%= doubt.createdAt.toDateString() %>
+                                                </span>
+                                                <span><i class="fa-solid fa-comment"></i>
+                                                    <%= doubt.answers.length %> answer
+                                                </span>
+                                            </div>
+
+                                            <div class="mt-2">
+                                                <a href="/doubts/<%= doubt._id %>"
+                                                    class="btn btn-sm btn-outline-success">
+                                                    Answer this
+                                                </a>
+                                            </div>
+                                        </div>
+                 <% } %>
+                        <% } %>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="col-2">
+            <!-- Teacher Profile -->
+            <div class="sidebar-card text-center mb-3">
+                <div class="teacher-avatar mx-auto mb-2"><%= currUser.name.charAt(0).toUpperCase() %></div>
+                <div style="font-size:15px;font-weight:500"><%= currUser.name %></div>
+                <div style="font-size:12px;color:#888">Teache</div>
+                <div style="font-size:12px;color:#888"><%= currUser.department || "Department" %></div>
+                <div class="rep-badge mt-2">⭐ <%= currUser.reputation %> reputatio</div>
+            </div>
+
+            <!-- Recent Answers -->
+            <div class="sidebar-card">
+                <h6 class="sidebar-title">My recent answer</h6>
+
+                <% if(recentAnswers.length===0) { %>
+                    <p style="font-size:13px;color:#888"> No answers yet</p>
+                    <% } else { %>
+                        <% for(let ans of recentAnswers) { %>
+
+                    <div style="
+                    font-size:12px;
+                    color:#555;
+                    margin-bottom:8px;
+                    line-height:1.5;
+                    border-bottom:0.5px solid #f0f0f0;
+                    padding-bottom:8px">
+
+                         <div style="color:#1D9E75;cursor:pointer">
+                            <%= ans.doubt ? ans.doubt.title.substring(0,40)+'...' : 'Doubt deleted' %>
+                            </div>
+                            <div style="color:#aaa;margin-top:2px"><
+                                %= ans.createdAt.toDateString() %>
+                            </div>
+                        </div>
+
+                    <% } %>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+    </div>

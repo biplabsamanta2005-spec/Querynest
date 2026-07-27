@@ -1,0 +1,163 @@
+<% layout("/layouts/boilerplate.ejs"); %>
+
+<div class="row mt-3">
+    <h1 class="col-12 col-md-8 offset-md-2 text-center">Signup on QueryNest</h1>
+
+    <div class="col-12 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+        <form action="/signup" method="post"  class="needs-validation" novalidate>
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input 
+                    type="text" 
+                    name="name"
+                    id="name"
+                    class="form-control"
+                    required
+                />
+                <div class="valid-feedback">Looks good</div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input 
+                    type="email" 
+                    name="email"
+                    id="email"
+                    class="form-control"
+                    required
+                />
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input 
+                    type="password" 
+                    name="password"
+                    id="password"
+                    class="form-control"
+                    required
+                />
+            </div>
+
+            <!-- Role Dropdown -->
+            <div class="row">
+    
+    <!-- Role -->
+    <div class="col-12 col-md-6 mb-3">
+        <label for="role" class="form-label">Role</label>
+        <select name="role" id="role" class="form-select" required>
+            <option value="">Select Role</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select>
+    </div>
+
+    <!-- Semester -->
+    <div class="col-12 col-md-6 mb-3" id="semesterField">
+        <label for="semester" class="form-label">Semester</label>
+        <select name="semester" id="semester" class="form-select">
+            <option value="">Select Semester</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+        </select>
+    </div>
+
+</div>
+
+ <!-- Department Dropdown -->
+            <div class="mb-3">
+                <label for="department" class="form-label">Department</label>
+                <select name="department" id="department" class="form-select" required>
+                    <option value="">Select Department</option>
+                    <option value="CSE">CSE</option>
+                    <option value="IT">IT</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EE">EE</option>
+                    <option value="CIVIL">CIVIL</option>
+                    <option value="MECHANICAL">MECHANICAL</option>
+                    <option value="BCA">BCA</option>
+                    <option value="CSE AI&ML">CSE AI&ML</option>
+                    <option value="CSBS">CSBS</option>
+                </select>
+            </div>
+            <div class="mb-3" id="subjectField" style="display: none;">
+                <label class="form-label">Subjects You Teach</label>
+
+                <div id="subjectsContainer" class="d-flex flex-wrap gap-3">
+                    <!-- subjects will appear here -->
+                </div>
+            </div>
+        
+            <button class="btn btn-success">Sign Up</button>
+
+        </form>
+    </div>
+</div>
+
+<!-- Optional JS: Hide semester if teacher -->
+<script>
+    const roleSelect = document.getElementById("role");
+    const semesterField = document.getElementById("semesterField");
+    const subjectField = document.getElementById("subjectField");
+    const departmentSelect = document.getElementById("department");
+    const subjectsContainer = document.getElementById("subjectsContainer");
+
+    roleSelect.addEventListener("change", () => {
+        if (roleSelect.value === "teacher") {
+            semesterField.style.display = "none";
+            subjectField.style.display = "block";
+        } else {
+            semesterField.style.display = "block";
+            subjectField.style.display = "none";
+            subjectsContainer.innerHTML = "";
+        }
+    });
+
+    departmentSelect.addEventListener("change", async () => {
+        const department = departmentSelect.value;
+
+        subjectsContainer.innerHTML = "";
+
+        if (!department || roleSelect.value !== "teacher") {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/departments/${encodeURIComponent(department)}/subjects`);
+            const subjects = await response.json();
+
+            subjects.forEach((subject, index) => {
+                const safeId = `subject-${index}`;
+
+                subjectsContainer.innerHTML += `
+                    <div class="form-check">
+                        <input 
+                            class="form-check-input" 
+                            type="checkbox" 
+                            name="subjects" 
+                            value="${subject}" 
+                            id="${safeId}"
+                        >
+                        <label class="form-check-label" for="${safeId}">
+                            ${subject}
+                        </label>
+                    </div>
+                `;
+            });
+
+        } catch (err) {
+            console.log(err);
+            subjectsContainer.innerHTML = `<p class="text-danger">Could not load subjects</p>`;
+        }
+    });
+</script>

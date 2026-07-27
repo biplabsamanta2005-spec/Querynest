@@ -1,0 +1,144 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="row mt-3">
+
+    <%# LEFT SIDEBAR %>
+    <div class="col-2">
+        <div class="sidebar-card">
+            <h6 class="sidebar-title">Tips for a good doubt</h6>
+            <ul class="tip-list">
+                <li>Write a clear specific title</li>
+                <li>Describe what you already tried</li>
+                <li>Add relevant tags</li>
+                <li>Paste your code if needed</li>
+                <li>Mark urgent only if deadline is close</li>
+            </ul>
+        </div>
+
+        <div class="sidebar-card mt-3">
+            <h6 class="sidebar-title">Guidelines</h6>
+            <ul class="tip-list">
+                <li>No duplicate doubts</li>
+                <li>Be respectful</li>
+                <li>No homework dumps</li>
+                <li>Mark resolved when done</li>
+            </ul>
+        </div>
+    </div>
+
+    <%# MAIN FORM %>
+    <div class="col-8">
+        <div class="main-card">
+            <h4 class="mb-1">Ask a doubt</h4>
+            <br>
+
+            <form action="/doubts" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+
+                <%# Title %>
+                <div class="mb-3">
+                    <label for="doubtTitle" class="form-label">Doubt title </label>
+                    <input
+                        type="text"
+                        name="doubt[title]"
+                        class="form-control"
+                        id="doubtTitle"
+                        placeholder="e.g. why DBMS is needed when we have file system?"
+                        required
+                    >
+                </div>
+
+                <%# Description %>
+                <div class="mb-3">
+                    <label class="form-label">Describe your doubt <span class="text-danger">*</span></label>
+                    <textarea
+                        name="doubt[description]"
+                        class="form-control"
+                        rows="5"
+                        placeholder="Explain the doubt in detail. What are you trying to do? What output did you get vs what you expected?"
+                        required
+                    ></textarea>
+                    <div class="form-text">Minimum 30 characters</div>
+                </div>
+
+                <%# Subject and Semester %>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <label class="form-label">Subject <span class="text-danger">*</span></label>
+                        <select name="doubt[subject]" class="form-select" required>
+                            <option value="" disabled selected>Select subject</option>
+                            <option value="Node.js">Node.js</option>
+                            <option value="MongoDB">MongoDB</option>
+                            <option value="React">CN</option>
+                            <option value="DBMS">DBMS</option>
+                            <option value="OS">OS</option>
+                            <option value="DSA">DSA</option>
+                            <option value="OOPS">OOPS</option>
+                            <option value="MATH">MATH</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Semester</label>
+                        <select name="doubt[semester]" class="form-select" required>
+                            <option value="" disabled selected>Select semester</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                </div>
+
+                
+
+                <%# Priority %>
+                <div class="mb-4">
+                    <label class="form-label">Priority</label>
+                    <div class="d-flex gap-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="doubt[priority]" value="normal" id="priorityNormal" checked>
+                            <label class="form-check-label" for="priorityNormal">Normal</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="doubt[priority]" value="urgent" id="priorityUrgent">
+                            <label class="form-check-label" for="priorityUrgent">
+                                Urgent — assignment or exam due soon
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <%# Submit buttons %>
+                <div class="d-flex gap-2 align-items-center">
+                    <button type="submit" class="btn btn-success px-4">Post doubt</button>
+                    <a href="/doubts" class="btn btn-outline-secondary">Cancel</a>
+                    <span class="ms-auto text-muted" style="font-size:12px">
+                        Fields marked <span class="text-danger">*</span> are required
+                    </span>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <%# RIGHT SIDEBAR %>
+    <div class="col-2">
+        <div class="sidebar-card">
+            <h6 class="sidebar-title">Subjects</h6>
+            <ul class="list-unstyled subject-list">
+                <li><a href="/doubts?subject=Node.js">Node.js</a></li>
+                <li><a href="/doubts?subject=MongoDB">MongoDB</a></li>
+                <li><a href="/doubts?subject=React">React</a></li>
+                <li><a href="/doubts?subject=DBMS">DBMS</a></li>
+                <li><a href="/doubts?subject=OS">OS</a></li>
+                <li><a href="/doubts?subject=DSA">DSA</a></li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+

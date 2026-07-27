@@ -1,0 +1,172 @@
+<% layout("/layouts/boilerplate.ejs"); %>
+
+
+<div class="container-fluid mt-3">
+  <div class="row ">
+
+    <!-- 🔹 LEFT SIDEBAR -->
+    <div class="col-md-2 border-end">
+
+      <h5> Filters</h5>
+
+      <form action="/listings" method="GET">
+
+        <!-- Search -->
+        <input type="text" name="search" class="form-control mb-3" placeholder="Search doubts...">
+
+        <!-- Category -->
+        <select class="form-select mb-3" name="category">
+          <option value="">All Subjects</option>
+          <option>MATH</option>
+          <option>DSA</option>
+          <option>DBMS</option>
+          <option>OS</option>
+          <option>CN</option>
+          <option>OOPs</option>
+          <option>AI & ML</option>
+          <option>JAVA</option>
+          <option>Web Development</option>
+          <option>Compiler Design</option>
+        </select>
+
+        <!-- Status -->
+        <select class="form-select mb-3" name="status">
+          <option value="">All Status</option>
+          <option>Answered</option>
+          <option>Unanswered</option>
+        </select>
+
+        <button class="btn btn-dark w-100">Apply</button>
+      </form>
+
+      <hr>
+
+      
+
+    </div>
+
+
+    <!-- 🔹 MAIN CONTENT -->
+    <div class="col-md-8">
+
+      <!-- TOP BAR -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4> Doubts Feed</h4>
+
+        <form action="/students" method="GET">
+        <select name="sort" class="form-select mb-3" onchange="this.form.submit()">
+            <option value=" ">All</option>
+
+            <option value="open"
+                <%= sort === "open" ? "selected" : "" %>>
+                Open
+            </option>
+
+            <option value="resolved"
+                <%= sort === "resolved" ? "selected" : "" %>>
+                Resolved
+            </option>
+
+            <option value="mostVoted"
+                <%= sort === "mostVoted" ? "selected" : "" %>>
+                Most Voted
+            </option>
+        </select>
+</form>
+      </div>
+
+      <!-- 🔥 TOGGLE BUTTONS -->
+      <div class="d-flex gap-2 mb-3">
+        <a href="/students" class="btn btn-sm <%= mine === 'true' ? 'btn-outline-dark' : 'btn-dark' %>"> All Doubts</a>
+        <a href="/students?mine=true" class="btn btn-sm <%= mine === 'true' ? 'btn-dark' : 'btn-outline-dark' %>"> My Doubts</a>
+      </div>
+
+      <!-- DOUBTS LIST -->
+      <% if(doubts.length === 0){ %>
+        <p>No doubts found </p>
+      <% } %>
+
+      <% doubts.forEach(doubt => { %>
+
+        <a href="/doubts/<%= doubt._id %>" class="text-decoration-none text-dark">
+
+        <div class="card mb-3 shadow-sm">
+          <div class="card-body">
+
+            <!-- AUTHOR -->
+            <p class="text-muted mb-1">
+              👤 <b><%= doubt.postedBy.name %></b>
+            </p>
+
+            <!-- TITLE -->
+            <h5><%= doubt.title %></h5>
+
+            <!-- DESCRIPTION -->
+            <p><%= doubt.description %></p>
+
+            <!-- STATS -->
+            <div class="d-flex justify-content-between">
+
+              <div>
+                <%= doubt.votes || 0 %> votes  
+                 <%= doubt.answers.length %> answers
+              </div>
+
+              <span class="<%= doubt.status === 'resolved' ? 'badge-resolved' : 'badge-open' %>">
+                <%= doubt.status %>
+              </span>
+
+            </div>
+
+            <hr>
+
+            <!-- ACTIONS -->
+            <a href="/doubts/<%= doubt._id %>" class="btn btn-outline-primary btn-sm">View </a>&nbsp &nbsp &nbsp 
+
+            
+</a>
+            <!-- UPVOTE -->
+            <% if (!currUser || !doubt.postedBy._id.equals(currUser._id)) { %>
+              <form action="/doubts/<%= doubt._id %>/upvote" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-sm btn-outline-success">
+                  ⬆️ Upvote (<%= doubt.upvotes.length %>)
+              </button>
+          </form>
+            <% } %>
+
+          </div>
+        </div>
+
+      <% }) %>
+
+    </div>
+
+
+    <!-- 🔹 RIGHT SIDE -->
+    <div class="col-md-2">
+
+
+      <!-- QUICK ACTIONS -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6> Quick Actions</h6>
+
+          <a href="/doubts/new" class="btn btn-primary w-100 mb-2">
+             Ask Doubt
+          </a>
+
+          <a href="/logout" class="btn btn-danger w-100">
+             Logout
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+

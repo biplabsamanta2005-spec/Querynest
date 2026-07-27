@@ -1,0 +1,192 @@
+<% layout("/layouts/boilerplate.ejs"); %>
+<body>
+    <div class="col-8 offset-2">
+
+        <%# Title + Status %>
+        <div class="d-flex align-items-center gap-2 mt-3">
+            <h3><%= doubt.title %></h3>
+            <span class="<%= doubt.status === 'resolved' ? 'badge-resolved' : 'badge-open' %>">
+                <%= doubt.status %>
+            </span>
+        </div>
+
+        <%# Description %>
+        <p class="mt-2"><%= doubt.description %></p>
+
+
+        <%# Meta %>
+        <div class="listing-meta mt-2 mb-4">
+            <span><i class="fa-solid fa-user"></i>&nbsp;<%= doubt.postedBy ? doubt.postedBy.name : "Unknown" %></span>
+            <span><i class="fa-solid fa-eye"></i>&nbsp;<%= doubt.views %> views</span>
+            <span>💬 <%= doubt.answers.length %> <%= doubt.answers.length === 1 ? 'answer' : 'answers' %></span>
+            <span>⬆️ <%= doubt.upvotes.length %> upvotes</span>
+            <span>🕒 <%= doubt.createdAt.toDateString() %></span>
+        </div>
+
+        <hr>
+
+        <%# ANSWERS SECTION %>
+        
+
+<h5 class="mb-3">
+    💬 <%= doubt.answers.length %> 
+    <%= doubt.answers.length === 1 ? 'Answer' : 'Answers' %>
+</h5>
+
+<% if(doubt.answers.length === 0) { %>
+
+    <div class="empty-state text-center py-4">
+        <p class="text-muted">
+            No answers yet. Be the first to answer!
+        </p>
+    </div>
+
+<% } else { %>
+
+    <% for(let answer of doubt.answers) { %>
+
+        <div class="answer-card mb-3 p-3 <%= answer.isAccepted ? 'answer-accepted' : '' %>">
+
+
+            <%# Accepted Badge %>
+            <% if(answer.isAccepted) { %>
+
+                <span class="badge-resolved mb-2">
+                    ✅ Accepted Answer
+                </span>
+
+            <% } %>
+
+            <%# Answer Text %>
+            <p class="mt-2 answer-text">
+                <%= answer.content %>
+            </p>
+
+            <%# Attachments Section %>
+            <% if(answer.attachments && answer.attachments.length > 0) { %>
+
+                <div class="mt-3">
+
+                    <button 
+                        class="btn btn-sm btn-outline-secondary"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#attachments-<%= answer._id %>"
+                    >
+                        📎 See Attachments
+                    </button>
+
+                    <div 
+                        class="collapse mt-3"
+                        id="attachments-<%= answer._id %>"
+                    >
+
+                        <div class="d-flex flex-wrap gap-3">
+
+                            <% answer.attachments.forEach(file => { %>
+
+                                    <a href="<%= file.url %>" target="_blank">
+
+                                        <img 
+                                            src="<%= file.url %>"
+                                            class="img-fluid rounded border"
+                                            style="
+                                                max-width: 250px;
+                                                cursor: pointer;
+                                            "
+                                        >
+
+                                    </a>
+
+                                
+
+                            <% }) %>
+
+                        </div>
+                        
+                    </div>
+
+                </div>
+
+            <% } %>
+
+            <%# Meta Information %>
+            <div class="listing-meta mt-3">
+
+                <span>
+                    <i class="fa-solid fa-user"></i>&nbsp;
+                    <%= answer.postedBy ? answer.postedBy.name : "Unknown" %>
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-shield"></i>&nbsp;
+
+                    <% if(answer.postedBy && answer.postedBy.role === "teacher") { %>
+                        Teacher
+                    <% } else { %>
+                        Student
+                    <% } %>
+
+                </span>
+
+                <span>
+                    ⬆️ <%= answer.upvotes.length %> upvotes
+                </span>
+
+                <span>
+                    🕒 <%= answer.createdAt.toDateString() %>
+                </span>
+                <% if (
+                    currUser &&
+                    String(currUser._id) === String(doubt.postedBy._id) &&
+                    !answer.isAccepted
+                ) { %>
+
+                    <form
+                        action="/doubts/<%= doubt._id %>/answers/<%= answer._id %>/accept"
+                        method="POST"
+                    >
+                        <button class="btn btn-success btn-sm">
+                             Accept Answer
+                        </button>
+                    </form>
+
+                <% } %>
+            </div>
+
+        </div>
+
+    <% } %>
+
+<% } %>
+
+        <hr>
+
+        <%# POST AN ANSWER FORM %>
+        <h5 class="mb-3"> Your Answer</h5>
+        <form action="/doubts/<%= doubt._id %>/answer" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <textarea
+                    name="answer[content]"
+                    class="form-control"
+                    rows="5"
+                    placeholder="Write a clear and helpful answer..."
+                    required
+                ></textarea>
+            </div>
+            <div class="mb-3">
+            <label class="form-label">Attach Files (Optional)</label>
+
+            <input
+                type="file"
+                name="attachments"
+                class="form-control"
+                multiple
+                accept=".jpg,.jpeg,.png,.pdf"
+            >
+        </div>
+            <button type="submit" class="btn btn-primary">Post Answer</button>
+        </form>
+
+    </div>
+</body>

@@ -1,0 +1,92 @@
+<% layout("/layouts/boilerplate.ejs"); %>
+<body>
+    <div class="row mt-3">     
+        <!-- left sidebar -->
+        <div class="col-lg-2 d-none d-lg-block">
+            <!-- Search -->
+            <div class="sidebar-section mb-4">
+                <input type="text" class="form-control form-control-sm" placeholder=" Search doubts...">
+            </div>
+
+            <!-- Filter by Subject -->
+            <div class="sidebar-section mb-4">
+                <h6 class="sidebar-title">Subjects</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/doubt?subject=Node.js">Node.js</a></li>
+                    <li><a href="/doubt?subject=MongoDB">MongoDB</a></li>
+                    <li><a href="/doubt?subject=React">React</a></li>
+                    <li><a href="/doubt?subject=DBMS">DBMS</a></li>
+                    <li><a href="/doubt?subject=OS">OS</a></li>
+                    <li><a href="/doubt?subject=DSA">DSA</a></li>
+                </ul>
+            </div>
+
+            <!-- Filter by Status -->
+            <div class="sidebar-section mb-4">
+                <h6 class="sidebar-title">Status</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/doubt?status=open"> Open</a></li>
+                    <li><a href="/doubt?status=resolved">Resolved</a></li>
+                </ul>
+            </div>
+
+            <!-- Filter by Semester -->
+            <div class="sidebar-section mb-4">
+                <h6 class="sidebar-title">Semester</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/doubt?semester=4">Semester 4</a></li>
+                    <li><a href="/doubt?semester=5">Semester 5</a></li>
+                    <li><a href="/doubt?semester=6">Semester 6</a></li>
+                    <li><a href="/doubt?semester=7">Semester 7</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MAIN FEED → your existing code goes here, just wrapped in col-8 -->
+        <div class="col-12 col-lg-8">
+            <%for(let doubt of doubts){%>
+                <div class="row mt-3">
+                    <div>
+                        <div class="doubt-title mt-3 mb-2">
+                            <div class="doubt-title-text"><h4><a href="/doubts/<%=doubt._id%>"><%=doubt.title%></a></h4></div>
+                            <span class="<%= doubt.status === 'resolved' ? 'badge-resolved' : 'badge-open' %>"><%=doubt.status%></span>
+                        </div>
+                        <p><%=doubt.description%></p>
+                        <div class="doubt-meta mt-1">
+                            <span><i class="fa-solid fa-user"></i>&nbsp;<%=doubt.postedBy.name %></span>
+                            <span><i class="fa-solid fa-comment" style="color: rgb(182, 186, 182);"></i>&nbsp;<%= doubt.answers.length %> answers</span>
+                            <span><i class="fa-solid fa-eye"></i>&nbsp;<%=doubt.views%> views</span>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            <%}%>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="col-lg-2 d-none d-lg-block">
+            <!-- Login CTA -->
+             <% if(!currUser){%>
+            <div class="sidebar-section mb-4 p-3 login-cta">
+                <h6>Join QueryNest</h6>
+                <p class="small text-muted">Login to ask doubts, post answers and earn reputation.</p>
+                <a href="/login" class="btn btn-sm btn-success w-100 mb-2">Login</a>
+                <a href="/signup" class="btn btn-sm btn-outline-success w-100">Register</a>
+            </div>
+            <%}%>
+            <!-- Popular Tags -->
+            <div class="sidebar-section mb-4">
+                <h6 class="sidebar-title">Popular Tags</h6>
+                <div class="d-flex flex-wrap gap-1">
+                    <span class="tag-badge">JWT</span>
+                    <span class="tag-badge">aggregation</span>
+                    <span class="tag-badge">hooks</span>
+                    <span class="tag-badge">ACID</span>
+                    <span class="tag-badge">BFS</span>
+                    <span class="tag-badge">sorting</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>

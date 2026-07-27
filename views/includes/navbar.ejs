@@ -1,0 +1,57 @@
+<style>
+  .nav-link {
+    margin: 0 0.3rem;
+
+    border-radius: 1.5rem;
+    padding: 0.3rem 1.3rem !important;
+  }
+
+  .nav-link:hover {
+    background-color: rgb(29, 158, 117);
+    color: white;
+    border-radius: 1.5rem;
+    cursor: pointer;
+  }
+</style>
+
+
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <i class="fa-solid fa-user-graduate" style="color: rgb(29, 158, 117); font-size: 30px;">&nbsp;</i>
+    <a class="navbar-brand" style="color: rgb(29, 158, 117);" href="#">QueryNest</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav w-100">
+
+        <% if(currUser && currUser.role=='student' ){ %>
+          <a class="nav-link " href="/students">Home</a>
+          <a class="nav-link " aria-current="page" href="/doubts/new">Ask Doubt</a>
+          <a class="nav-link " href="#">Doubt Details</a>
+          <a class="nav-link " href="#"><i class="fa-solid fa-user"></i>Welcome <%= currUser.name %></a>
+          <a class="nav-link ms-auto" href="/logout">logout</a>
+          <% }else if(currUser && currUser.role=='teacher' ){ %>
+            <div class="navbar-nav w-100">
+              <a class="nav-link" href="/teacher/dashboard">Dashboar</a>
+              <a class="nav-link" href="/teacher/doubts?filter=open">Open Doubt</a>
+              <a class="nav-link" href="/teacher/doubts?filter=urgent">Urgent Doubt</a>
+              <a class="nav-link" href="/teacher/answered">My Answers</a>
+              <a class="nav-link" href="/teacher/students">Student</a>
+              <a class="nav-link" href="/teacher/profile">Profile</a>
+              <a class="nav-link ms-auto" href="/logout">Logout</a>
+            </div>
+            <%}else{ %>
+              <a class="nav-link " href="/doubts">Home</a>
+              <a class="nav-link " aria-current="page" href="/doubts/new">Ask Doubt</a>
+              <a class="nav-link " href="#">Profile</a>
+              <a class="nav-link " href="#">Admine Dashboard</a>
+              <a class="nav-link " href="/login">login</a>
+              <a class="nav-link " href="/signup">Register</a>
+              <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,79 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Answers</h2>
+
+    <% if(answers.length === 0){ %>
+
+        <div class="alert alert-info">
+            You haven't answered any doubts yet.
+        </div>
+
+    <% } %>
+
+    <% answers.forEach(answer => { %>
+
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-body">
+
+                <% if(answer.doubt){ %>
+
+                    <h5 class="card-title">
+                        <a href="/doubts/<%= answer.doubt._id %>"
+                           class="text-decoration-none text-dark">
+                            <%= answer.doubt.title %>
+                        </a>
+                    </h5> 
+
+                    <p class="text-muted">
+                        Subject:
+                        <strong>
+                            <%= answer.doubt.subject %>
+                        </strong>
+                    </p>
+
+                <% } %>
+
+                <hr>
+
+                <h6>Your Answer</h6>
+
+                <p>
+                    <%= answer.content %>
+                </p>
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <% if(answer.isAccepted){ %>
+
+                            <span class="badge bg-success">
+                                Answer Accepted 
+                            </span>
+
+                        <% } else { %>
+
+                            <span class="badge bg-secondary">
+                                Not Accepted Yet
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+                    <small class="text-muted">
+                        <%= answer.createdAt.toDateString() %>
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+</div>
