@@ -21,7 +21,7 @@ const multer=require("multer");
 const {storage}=require("./cloudConfig.js");
 const upload=multer({storage});
 
-const {isLoggedin,isOwner,validateDoubt,validateAnswer}=require("./middleware.js");
+const {isLoggedin,isOwner,isTeacher,validateDoubt,validateAnswer}=require("./middleware.js");
 const wrapAsync = require('./utils/wrapAsync');
 
 
@@ -295,7 +295,7 @@ app.get("/logout",(req,res,next)=>{
 //Teacher Dashboard
 app.get(
    "/teacher/dashboard",
-   isLoggedin,
+   isLoggedin,isTeacher,
    async (req,res)=>{
        
       const totalDoubts =

@@ -19,15 +19,17 @@ module.exports.saveRedirectUrl=(req,res,next)=>{
     next();
 }
 
-module.exports.isOwner=async (req,res,next)=>{
-    let {id}=req.params;
-    let listing=await Listing.findById(id);
-    if(!listing.owner.equals(res.locals.currUser._id)){
-        req.flash("error","You are not the owner of this listing");
-        return res.redirect(`/listings/${id}`);
+module.exports.isTeacher = (req, res, next) => {
+    if (!req.isAuthenticated()) {
+        return res.redirect("/login");
     }
+
+    if (req.user.role !== "teacher") {
+        return res.status(403).send("Only teachers are allowed.");
+    }
+
     next();
-}
+};
 
 module.exports.validateDoubt=(req,res,next)=>{
     let {error}=DoubtSchema.validate(req.body);
@@ -51,12 +53,3 @@ module.exports.validateAnswer=(req,res,next)=>{
     else next();
 }
 
-module.exports.isRevAuthor=async (req,res,next)=>{
-    let {id,revid}=req.params;
-    let review=await Review.findById(revid);
-    if(!review.author.equals(res.locals.currUser._id)){
-        req.flash("error","You didn't create this review");
-        return res.redirect(`/listings/${id}`);
-    }
-    next();
-}
