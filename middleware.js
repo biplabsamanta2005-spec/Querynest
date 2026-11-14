@@ -31,6 +31,18 @@ module.exports.isTeacher = (req, res, next) => {
     next();
 };
 
+module.exports.isStudent = (req, res, next) => {
+    if (!req.isAuthenticated()) {
+        return res.redirect("/login");
+    }
+
+    if (req.user.role !== "student") {
+        return res.status(403).send("Only Students are allowed.");
+    }
+
+    next();
+};
+
 module.exports.validateDoubt=(req,res,next)=>{
     let {error}=DoubtSchema.validate(req.body);
 
