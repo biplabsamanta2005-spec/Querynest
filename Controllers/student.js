@@ -28,6 +28,60 @@ module.exports.showDoubts=async(req,res)=>{
 };
 
 
+module.exports.renderStudentProfile = async (req, res) => {
+    const student = await User.findById(req.user._id);
+
+    if (!student) {
+        req.flash("error", "Student profile not found!");
+        return res.redirect("/students");
+    }
+
+    const [totalDoubts, resolvedDoubts, answerStats] = await Promise.all([
+        // Total doubts posted by this student
+        Doubt.countDocuments({
+            postedBy: req.user._id
+        }),
+
+        // Doubts marked as resolved
+        Doubt.countDocuments({
+            postedBy: req.user._id,
+            status: "resolved"
+        }),
+
+        // Total answers received on this student's doubts
+        Doubt.aggregate([
+            {
+                $match: {
+                    postedBy: req.user._id
+                }
+            },
+            {
+                $project: {
+                    answerCount: {
+                        $size: { $ifNull: ["$answers", []] }
+                    }
+                }
+            },
+            {
+                $group: {
+                    _id: null,
+                    totalAnswers: { $sum: "$answerCount" }
+                }
+            }
+        ])
+    ]);
+
+    const totalAnswers = answerStats.length > 0
+        ? answerStats[0].totalAnswers
+        : 0;
+
+    res.render("listings/student_profile.ejs", {
+        student,
+        totalDoubts,
+        resolvedDoubts,
+        totalAnswers
+    });
+};
 
 
 

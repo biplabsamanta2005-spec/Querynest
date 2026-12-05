@@ -1,0 +1,318 @@
+
+<% layout("/layouts/boilerplate.ejs"); %>
+
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        border-radius: 18px;
+        padding: 35px;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: white;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        font-weight: 700;
+        border: 4px solid rgba(255,255,255,0.5);
+    }
+
+    .profile-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        height: 100%;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .info-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #6c757d;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #212529;
+        word-break: break-word;
+    }
+</style>
+
+<div class="container py-4">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">My Profile</h3>
+            <p class="text-muted mb-0">
+                View your personal information and activity
+            </p>
+        </div>
+
+        <a href="/students" class="btn btn-outline-primary">
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            Dashboard
+        </a>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="profile-header mb-4">
+        <div class="d-flex align-items-center flex-wrap gap-4">
+
+            <div class="profile-avatar">
+                <%= student.name ? student.name.charAt(0).toUpperCase() : "S" %>
+            </div>
+
+            <div>
+                <h2 class="fw-bold mb-2">
+                    <%= student.name %>
+                </h2>
+
+                <p class="mb-2 opacity-75">
+                    <i class="fa-solid fa-envelope me-2"></i>
+                    <%= student.email %>
+                </p>
+
+                <span class="badge bg-light text-primary px-3 py-2">
+                    <i class="fa-solid fa-graduation-cap me-1"></i>
+                    Student Account
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+
+        <!-- Total Doubts -->
+        <div class="col-md-4">
+            <div class="card profile-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Total Doubts Posted</p>
+                            <h3 class="fw-bold mb-0">
+                                <%= totalDoubts %>
+                            </h3>
+                        </div>
+
+                        <div class="stat-icon bg-primary-subtle text-primary">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resolved Doubts -->
+        <div class="col-md-4">
+            <div class="card profile-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Resolved Doubts</p>
+                            <h3 class="fw-bold mb-0">
+                                <%= resolvedDoubts %>
+                            </h3>
+                        </div>
+
+                        <div class="stat-icon bg-success-subtle text-success">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answers Received -->
+        <div class="col-md-4">
+            <div class="card profile-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Answers Received</p>
+                            <h3 class="fw-bold mb-0">
+                                <%= totalAnswers %>
+                            </h3>
+                        </div>
+
+                        <div class="stat-icon bg-info-subtle text-info">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Personal Information -->
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+            <div class="card profile-card">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="fa-solid fa-user me-2 text-primary"></i>
+                        Personal Information
+                    </h5>
+
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">
+                            <%= student.name %>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Email Address</div>
+                        <div class="info-value">
+                            <%= student.email %>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Department</div>
+                        <div class="info-value">
+                            <%= student.department || "Not specified" %>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Semester</div>
+                        <div class="info-value">
+                            <%= student.semester || "Not specified" %>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Account Type</div>
+                        <div class="info-value">
+                            <span class="badge bg-primary-subtle text-primary">
+                                <%= student.role %>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Account Created</div>
+                        <div class="info-value">
+                            <%= student.createdAt
+                                ? new Date(student.createdAt).toLocaleDateString("en-IN", {
+                                    day: "2-digit",
+                                    month: "long",
+                                    year: "numeric"
+                                })
+                                : "Not available" %>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">Account ID</div>
+                        <div class="info-value">
+                            <%= student._id %>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Summary -->
+        <div class="col-lg-5">
+            <div class="card profile-card">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-4">
+                        <i class="fa-solid fa-chart-line me-2 text-primary"></i>
+                        My Activity
+                    </h5>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Doubts Resolved</span>
+                            <strong>
+                                <%= resolvedDoubts %> / <%= totalDoubts %>
+                            </strong>
+                        </div>
+
+                        <div class="progress" style="height: 9px;">
+                            <div
+                                class="progress-bar bg-success"
+                                role="progressbar"
+                                style="width: <%= totalDoubts > 0 ? (resolvedDoubts / totalDoubts) * 100 : 0 %>%";>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="stat-icon bg-primary-subtle text-primary">
+                            <i class="fa-solid fa-question"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Questions Asked</h6>
+                            <p class="text-muted small mb-0">
+                                Total doubts you have posted
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="stat-icon bg-info-subtle text-info">
+                            <i class="fa-solid fa-comment-dots"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Answers Received</h6>
+                            <p class="text-muted small mb-0">
+                                Answers from teachers
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-success-subtle text-success">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Doubts Resolved</h6>
+                            <p class="text-muted small mb-0">
+                                Questions marked as resolved
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

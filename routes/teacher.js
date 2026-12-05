@@ -20,4 +20,10 @@ router.get("/doubts", isLoggedin,isTeacher, teacherController.TeacherDoubts);
 
 router.get("/answered", isLoggedin,isTeacher, teacherController.TeacherAnswers);
 
+//STUDENTS OF YOUR DEPT.
+router.get("/students", isLoggedin,isTeacher, teacherController.TeacherStudents);
+
+//TEACHER PROFILE
+router.get("/profile", isLoggedin,isTeacher, teacherController.renderTeacherProfile);
+
 module.exports = router;

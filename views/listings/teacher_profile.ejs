@@ -1,0 +1,294 @@
+
+<% layout("/layouts/boilerplate.ejs"); %>
+
+<div class="container mt-4 mb-5">
+
+    <!-- Profile Header -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+
+        <div style="height: 140px; background: linear-gradient(120deg, #243b55, #456b91);">
+        </div>
+
+        <div class="card-body px-4 pb-4">
+
+            <div class="d-flex flex-wrap align-items-end gap-3"
+                 style="margin-top: -65px;">
+
+                <!-- Profile Avatar -->
+                <div class="rounded-circle bg-white shadow d-flex
+                            justify-content-center align-items-center"
+                     style="width: 115px; height: 115px; border: 5px solid white;">
+
+                    <div class="rounded-circle bg-primary text-white
+                                d-flex justify-content-center align-items-center
+                                fw-bold"
+                         style="width: 100px; height: 100px; font-size: 38px;">
+
+                        <%= (teacher.name || "T").charAt(0).toUpperCase() %>
+
+                    </div>
+
+                </div>
+
+                <div class="pb-2">
+
+                    <h2 class="fw-bold mb-1">
+                        <%= teacher.name || "Teacher" %>
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        <i class="fa-solid fa-chalkboard-user me-2"></i>
+                        Teacher
+                    </p>
+
+                </div>
+
+                <div class="ms-auto pb-2">
+
+                    <span class="badge bg-success-subtle text-success px-3 py-2">
+                        <i class="fa-solid fa-circle-check me-1"></i>
+                        Active Account
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+
+        <!-- Total Answers -->
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-2">
+                                Total Answers Submitted
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                <%= totalAnswers %>
+                            </h2>
+                        </div>
+
+                        <div class="rounded-3 bg-primary-subtle text-primary
+                                    d-flex justify-content-center align-items-center"
+                             style="width: 55px; height: 55px;">
+
+                            <i class="fa-solid fa-comments fa-xl"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Accepted Answers -->
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-2">
+                                Accepted Answers
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                <%= acceptedAnswers %>
+                            </h2>
+                        </div>
+
+                        <div class="rounded-3 bg-success-subtle text-success
+                                    d-flex justify-content-center align-items-center"
+                             style="width: 55px; height: 55px;">
+
+                            <i class="fa-solid fa-circle-check fa-xl"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Teacher Information -->
+    <div class="card border-0 shadow-sm rounded-3 mb-4">
+
+        <div class="card-header bg-white py-3">
+
+            <h5 class="fw-bold mb-0">
+                <i class="fa-solid fa-user-tie me-2 text-primary"></i>
+                Personal Information
+            </h5>
+
+        </div>
+
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <!-- Full Name -->
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Full Name
+                    </label>
+
+                    <div class="fw-semibold">
+                        <i class="fa-solid fa-user me-2 text-secondary"></i>
+                        <%= teacher.name || "Not provided" %>
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Email Address
+                    </label>
+
+                    <div class="fw-semibold">
+                        <i class="fa-solid fa-envelope me-2 text-secondary"></i>
+                        <%= teacher.email || "Not provided" %>
+                    </div>
+
+                </div>
+
+
+                <!-- Department -->
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Department
+                    </label>
+
+                    <div class="fw-semibold">
+                        <i class="fa-solid fa-building me-2 text-secondary"></i>
+                        <%= teacher.department || "Not provided" %>
+                    </div>
+
+                </div>
+
+
+                <!-- Role -->
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Account Role
+                    </label>
+
+                    <div class="fw-semibold">
+                        <i class="fa-solid fa-user-shield me-2 text-secondary"></i>
+                        <%= teacher.role || "Teacher" %>
+                    </div>
+
+                </div>
+
+
+                <!-- Account Created -->
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Joined Querynest
+                    </label>
+
+                    <div class="fw-semibold">
+                        <i class="fa-solid fa-calendar-days me-2 text-secondary"></i>
+
+                        <%= teacher.createdAt
+                            ? new Date(teacher.createdAt).toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                month: "long",
+                                year: "numeric"
+                            })
+                            : "Not available" %>
+
+                    </div>
+
+                </div>
+
+
+                <!-- User ID -->
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Account ID
+                    </label>
+
+                    <div class="fw-semibold text-break">
+                        <i class="fa-solid fa-fingerprint me-2 text-secondary"></i>
+                        <%= teacher._id %>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Contribution Information -->
+    <div class="card border-0 shadow-sm rounded-3">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="rounded-circle bg-warning-subtle text-warning
+                            d-flex justify-content-center align-items-center"
+                     style="width: 48px; height: 48px; min-width: 48px;">
+
+                    <i class="fa-solid fa-lightbulb fa-lg"></i>
+
+                </div>
+
+                <div>
+
+                    <h6 class="fw-bold mb-1">
+                        Your Contribution Matters!
+                    </h6>
+
+                    <p class="text-muted mb-0">
+                        Every answer you provide helps students understand
+                        concepts, solve doubts and improve their knowledge.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

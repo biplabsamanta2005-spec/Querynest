@@ -1,192 +1,666 @@
+
 <% layout("/layouts/boilerplate.ejs"); %>
-<body>
-    <div class="col-8 offset-2">
 
-        <%# Title + Status %>
-        <div class="d-flex align-items-center gap-2 mt-3">
-            <h3><%= doubt.title %></h3>
-            <span class="<%= doubt.status === 'resolved' ? 'badge-resolved' : 'badge-open' %>">
-                <%= doubt.status %>
-            </span>
-        </div>
+<style>
+    body {
+        background-color: #f8fafc;
+    }
 
-        <%# Description %>
-        <p class="mt-2"><%= doubt.description %></p>
+    .doubt-container {
+        max-width: 1050px;
+        margin: auto;
+    }
 
+    /* Page Header */
+    .doubt-header {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(37, 99, 235, 0.12);
+    }
 
-        <%# Meta %>
-        <div class="listing-meta mt-2 mb-4">
-            <span><i class="fa-solid fa-user"></i>&nbsp;<%= doubt.postedBy ? doubt.postedBy.name : "Unknown" %></span>
-            <span><i class="fa-solid fa-eye"></i>&nbsp;<%= doubt.views %> views</span>
-            <span>💬 <%= doubt.answers.length %> <%= doubt.answers.length === 1 ? 'answer' : 'answers' %></span>
-            <span>⬆️ <%= doubt.upvotes.length %> upvotes</span>
-            <span>🕒 <%= doubt.createdAt.toDateString() %></span>
-        </div>
+    .doubt-header h2 {
+        font-weight: 700;
+        line-height: 1.4;
+    }
 
-        <hr>
+    .status-badge {
+        display: inline-block;
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: capitalize;
+        background: rgba(255,255,255,0.2);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.4);
+    }
 
-        <%# ANSWERS SECTION %>
-        
+    .header-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 13px;
+        color: rgba(255,255,255,0.9);
+        margin-top: 18px;
+    }
 
-<h5 class="mb-3">
-    💬 <%= doubt.answers.length %> 
-    <%= doubt.answers.length === 1 ? 'Answer' : 'Answers' %>
-</h5>
+    /* Common Cards */
+    .custom-card {
+        background: white;
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.045);
+    }
 
-<% if(doubt.answers.length === 0) { %>
+    .section-heading {
+        font-weight: 700;
+        color: #1e293b;
+    }
 
-    <div class="empty-state text-center py-4">
-        <p class="text-muted">
-            No answers yet. Be the first to answer!
-        </p>
+    /* Statistics */
+    .stat-card {
+        background: white;
+        border: none;
+        border-radius: 14px;
+        padding: 20px;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+    }
+
+    .stat-number {
+        font-size: 23px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    /* Question Description */
+    .question-description {
+        color: #475569;
+        line-height: 1.8;
+        font-size: 15px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .author-info {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    /* Answers */
+    .answer-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 22px;
+        transition: 0.2s ease;
+    }
+
+    .answer-card:hover {
+        box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    }
+
+    .answer-accepted {
+        border: 2px solid #22c55e;
+        background: #f0fdf4;
+    }
+
+    .accepted-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #dcfce7;
+        color: #15803d;
+        border-radius: 20px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .answer-text {
+        color: #334155;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 15px;
+    }
+
+    .answer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        color: #64748b;
+        font-size: 12px;
+        align-items: center;
+    }
+
+    /* Attachments */
+    .attachment-image {
+        width: 160px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        transition: 0.2s;
+    }
+
+    .attachment-image:hover {
+        transform: scale(1.03);
+    }
+
+    .attachment-file {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 13px;
+        background: white;
+    }
+
+    /* Answer Form */
+    .answer-form textarea {
+        border-radius: 12px;
+        padding: 15px;
+        resize: vertical;
+        min-height: 140px;
+    }
+
+    .answer-form textarea:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px dashed #cbd5e1;
+        border-radius: 15px;
+        padding: 40px 20px;
+    }
+
+    .empty-icon {
+        font-size: 35px;
+        color: #94a3b8;
+        margin-bottom: 12px;
+    }
+
+    @media(max-width: 576px) {
+        .doubt-header {
+            padding: 22px;
+        }
+
+        .doubt-header h2 {
+            font-size: 21px;
+        }
+
+        .header-meta {
+            gap: 12px;
+        }
+
+        .answer-card {
+            padding: 16px;
+        }
+    }
+</style>
+
+<div class="container py-4 doubt-container">
+
+    <!-- Back Navigation -->
+    <div class="mb-3">
+        <a href="javascript:history.back()"
+           class="text-decoration-none text-secondary">
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            Back
+        </a>
     </div>
 
-<% } else { %>
+    <!-- DOUBT HEADER -->
+    <div class="doubt-header mb-4">
 
-    <% for(let answer of doubt.answers) { %>
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
 
-        <div class="answer-card mb-3 p-3 <%= answer.isAccepted ? 'answer-accepted' : '' %>">
-
-
-            <%# Accepted Badge %>
-            <% if(answer.isAccepted) { %>
-
-                <span class="badge-resolved mb-2">
-                    ✅ Accepted Answer
+            <div>
+                <span class="status-badge mb-3">
+                    <i class="fa-solid fa-circle me-1"
+                       style="font-size: 8px;"></i>
+                    <%= doubt.status %>
                 </span>
 
+                <h2 class="mt-2 mb-0">
+                    <%= doubt.title %>
+                </h2>
+            </div>
+
+            <div class="text-end">
+                <span class="badge bg-light text-primary px-3 py-2">
+                    <i class="fa-solid fa-book-open me-1"></i>
+                    <%= doubt.subject %>
+                </span>
+            </div>
+
+        </div>
+
+        <div class="header-meta">
+
+            <span>
+                <i class="fa-solid fa-user me-1"></i>
+                <%= doubt.postedBy ? doubt.postedBy.name : "Unknown" %>
+            </span>
+
+            <span>
+                <i class="fa-solid fa-calendar me-1"></i>
+                <%= doubt.createdAt.toDateString() %>
+            </span>
+
+            <% if(doubt.semester) { %>
+                <span>
+                    <i class="fa-solid fa-graduation-cap me-1"></i>
+                    Semester <%= doubt.semester %>
+                </span>
             <% } %>
 
-            <%# Answer Text %>
-            <p class="mt-2 answer-text">
-                <%= answer.content %>
-            </p>
+            <% if(doubt.priority === "urgent") { %>
+                <span>
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                    Urgent
+                </span>
+            <% } %>
 
-            <%# Attachments Section %>
-            <% if(answer.attachments && answer.attachments.length > 0) { %>
+        </div>
 
-                <div class="mt-3">
+    </div>
 
-                    <button 
-                        class="btn btn-sm btn-outline-secondary"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#attachments-<%= answer._id %>"
-                    >
-                        📎 See Attachments
-                    </button>
+    <!-- STATISTICS -->
+    <div class="row g-3 mb-4">
 
-                    <div 
-                        class="collapse mt-3"
-                        id="attachments-<%= answer._id %>"
-                    >
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+                <div class="d-flex align-items-center gap-3">
 
-                        <div class="d-flex flex-wrap gap-3">
+                    <div class="stat-icon bg-primary-subtle text-primary">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
 
-                            <% answer.attachments.forEach(file => { %>
+                    <div>
+                        <div class="stat-number">
+                            <%= doubt.views %>
+                        </div>
+                        <div class="stat-label">Total Views</div>
+                    </div>
 
-                                    <a href="<%= file.url %>" target="_blank">
+                </div>
+            </div>
+        </div>
 
-                                        <img 
-                                            src="<%= file.url %>"
-                                            class="img-fluid rounded border"
-                                            style="
-                                                max-width: 250px;
-                                                cursor: pointer;
-                                            "
-                                        >
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+                <div class="d-flex align-items-center gap-3">
 
-                                    </a>
+                    <div class="stat-icon bg-info-subtle text-info">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
 
-                                
+                    <div>
+                        <div class="stat-number">
+                            <%= doubt.answers.length %>
+                        </div>
+                        <div class="stat-label">Answers</div>
+                    </div>
 
-                            <% }) %>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="stat-icon bg-success-subtle text-success">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </div>
+
+                    <div>
+                        <div class="stat-number">
+                            <%= doubt.upvotes.length %>
+                        </div>
+                        <div class="stat-label">Upvotes</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- QUESTION DETAILS -->
+    <div class="custom-card p-4 mb-4">
+
+        <h5 class="section-heading mb-3">
+            <i class="fa-solid fa-circle-question text-primary me-2"></i>
+            Question Details
+        </h5>
+
+        <div class="question-description">
+            <%= doubt.description %>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+
+            <div class="author-info">
+                <i class="fa-solid fa-user-circle me-1"></i>
+                Asked by
+                <strong class="text-dark">
+                    <%= doubt.postedBy ? doubt.postedBy.name : "Unknown" %>
+                </strong>
+            </div>
+
+            <div class="author-info">
+                <i class="fa-solid fa-clock me-1"></i>
+                <%= doubt.createdAt.toLocaleString("en-IN") %>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ANSWERS SECTION -->
+    <div class="mb-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h5 class="section-heading mb-0">
+                <i class="fa-solid fa-comments text-primary me-2"></i>
+                Answers
+                <span class="badge bg-primary-subtle text-primary ms-1">
+                    <%= doubt.answers.length %>
+                </span>
+            </h5>
+
+        </div>
+
+        <% if(doubt.answers.length === 0) { %>
+
+            <div class="empty-state text-center">
+
+                <div class="empty-icon">
+                    <i class="fa-regular fa-comments"></i>
+                </div>
+
+                <h6 class="fw-bold">No answers yet</h6>
+
+                <p class="text-muted mb-0">
+                    Be the first to share a helpful answer to this question!
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+            <% for(let answer of doubt.answers) { %>
+
+                <div class="answer-card mb-3 <%= answer.isAccepted ? 'answer-accepted' : '' %>">
+
+                    <!-- Answer Header -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <div class="stat-icon bg-primary-subtle text-primary"
+                                 style="width: 38px; height: 38px;">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div>
+                                <div class="fw-bold">
+                                    <%= answer.postedBy ? answer.postedBy.name : "Unknown" %>
+                                </div>
+
+                                <small class="text-muted">
+                                    <%= answer.postedBy && answer.postedBy.role === "teacher"
+                                        ? "Teacher"
+                                        : "Student" %>
+                                </small>
+                            </div>
 
                         </div>
-                        
+
+                        <% if(answer.isAccepted) { %>
+                            <span class="accepted-label">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Accepted Answer
+                            </span>
+                        <% } %>
+
+                    </div>
+
+                    <!-- Answer Content -->
+                    <p class="answer-text mb-3">
+                        <%= answer.content %>
+                    </p>
+
+                    <!-- Attachments -->
+                    <% if(answer.attachments && answer.attachments.length > 0) { %>
+
+                        <div class="mt-3">
+
+                            <button
+                                class="btn btn-sm btn-outline-secondary mb-3"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#attachments-<%= answer._id %>"
+                                aria-expanded="false">
+
+                                <i class="fa-solid fa-paperclip me-1"></i>
+                                See Attachments
+                                (<%= answer.attachments.length %>)
+
+                            </button>
+
+                            <div class="collapse"
+                                 id="attachments-<%= answer._id %>">
+
+                                <div class="d-flex flex-wrap gap-3">
+
+                                    <% answer.attachments.forEach(file => { %>
+
+                                        <% if(file.fileType && file.fileType.startsWith("image/")) { %>
+
+                                            <a href="<%= file.url %>"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+
+                                                <img
+                                                    src="<%= file.url %>"
+                                                    alt="Answer attachment"
+                                                    class="attachment-image">
+
+                                            </a>
+
+                                        <% } else { %>
+
+                                            <a href="<%= file.url %>"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="attachment-file">
+
+                                                <i class="fa-solid fa-file-pdf"></i>
+                                                View Attachment
+
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                                            </a>
+
+                                        <% } %>
+
+                                    <% }) %>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <% } %>
+
+                    <hr class="my-3">
+
+                    <!-- Answer Footer -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                        <div class="answer-meta">
+
+                            <span>
+                                <i class="fa-solid fa-arrow-up me-1"></i>
+                                <%= answer.upvotes.length %> upvotes
+                            </span>
+
+                            <span>
+                                <i class="fa-regular fa-clock me-1"></i>
+                                <%= answer.createdAt.toDateString() %>
+                            </span>
+
+                        </div>
+
+                        <!-- Accept Answer -->
+                        <% if (
+                            currUser &&
+                            String(currUser._id) === String(doubt.postedBy._id) &&
+                            !answer.isAccepted
+                        ) { %>
+
+                            <form
+                                action="/doubts/<%= doubt._id %>/answers/<%= answer._id %>/accept"
+                                method="POST">
+
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+
+                                    <i class="fa-solid fa-check me-1"></i>
+                                    Accept Answer
+
+                                </button>
+
+                            </form>
+
+                        <% } %>
+
                     </div>
 
                 </div>
 
             <% } %>
 
-            <%# Meta Information %>
-            <div class="listing-meta mt-3">
+        <% } %>
 
-                <span>
-                    <i class="fa-solid fa-user"></i>&nbsp;
-                    <%= answer.postedBy ? answer.postedBy.name : "Unknown" %>
-                </span>
+    </div>
 
-                <span>
-                    <i class="fa-solid fa-shield"></i>&nbsp;
+    <!-- POST ANSWER FORM -->
+    <% if(doubt.status !== "resolved") { %>
 
-                    <% if(answer.postedBy && answer.postedBy.role === "teacher") { %>
-                        Teacher
-                    <% } else { %>
-                        Student
-                    <% } %>
+        <div class="custom-card p-4 mb-4">
 
-                </span>
+            <div class="mb-4">
 
-                <span>
-                    ⬆️ <%= answer.upvotes.length %> upvotes
-                </span>
+                <h5 class="section-heading mb-1">
+                    <i class="fa-solid fa-pen-to-square text-primary me-2"></i>
+                    Write Your Answer
+                </h5>
 
-                <span>
-                    🕒 <%= answer.createdAt.toDateString() %>
-                </span>
-                <% if (
-                    currUser &&
-                    String(currUser._id) === String(doubt.postedBy._id) &&
-                    !answer.isAccepted
-                ) { %>
+                <p class="text-muted small mb-0">
+                    Share your knowledge and help solve this doubt.
+                </p>
 
-                    <form
-                        action="/doubts/<%= doubt._id %>/answers/<%= answer._id %>/accept"
-                        method="POST"
-                    >
-                        <button class="btn btn-success btn-sm">
-                             Accept Answer
-                        </button>
-                    </form>
-
-                <% } %>
             </div>
 
+            <form
+                action="/doubts/<%= doubt._id %>/answer"
+                method="POST"
+                enctype="multipart/form-data"
+                class="answer-form">
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Your Answer
+                    </label>
+
+                    <textarea
+                        name="answer[content]"
+                        class="form-control"
+                        rows="5"
+                        placeholder="Write a clear and helpful answer..."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        <i class="fa-solid fa-paperclip me-1"></i>
+                        Attach Files
+                        <span class="text-muted fw-normal">(Optional)</span>
+                    </label>
+
+                    <input
+                        type="file"
+                        name="attachments"
+                        class="form-control"
+                        multiple
+                        accept=".jpg,.jpeg,.png,.pdf">
+
+                    <small class="text-muted">
+                        Supported formats: JPG, JPEG, PNG and PDF.
+                    </small>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary px-4">
+
+                    <i class="fa-solid fa-paper-plane me-2"></i>
+                    Post Answer
+
+                </button>
+
+            </form>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="alert alert-success rounded-4 p-4">
+            <h6 class="fw-bold mb-1">
+                <i class="fa-solid fa-circle-check me-2"></i>
+                This doubt has been resolved!
+            </h6>
+
+            <p class="mb-0 small">
+                The student has accepted an answer. No further answers can be submitted.
+            </p>
         </div>
 
     <% } %>
 
-<% } %>
-
-        <hr>
-
-        <%# POST AN ANSWER FORM %>
-        <h5 class="mb-3"> Your Answer</h5>
-        <form action="/doubts/<%= doubt._id %>/answer" method="POST" enctype="multipart/form-data">
-            <div class="mb-3">
-                <textarea
-                    name="answer[content]"
-                    class="form-control"
-                    rows="5"
-                    placeholder="Write a clear and helpful answer..."
-                    required
-                ></textarea>
-            </div>
-            <div class="mb-3">
-            <label class="form-label">Attach Files (Optional)</label>
-
-            <input
-                type="file"
-                name="attachments"
-                class="form-control"
-                multiple
-                accept=".jpg,.jpeg,.png,.pdf"
-            >
-        </div>
-            <button type="submit" class="btn btn-primary">Post Answer</button>
-        </form>
-
-    </div>
-</body>
+</div>

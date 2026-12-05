@@ -1,0 +1,358 @@
+
+<% layout("/layouts/boilerplate.ejs"); %>
+
+<div class="container mt-4 mb-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">Students of Your Department</h2>
+            <p class="text-muted mb-0">
+                View and manage student information from your department.
+            </p>
+        </div>
+
+        <span class="badge bg-primary rounded-pill px-3 py-2">
+            Total Students: <%= students.length %>
+        </span>
+    </div>
+
+
+    <!-- Semester Filter Section -->
+    <div class="card border-0 shadow-sm rounded-3 mb-4">
+
+        <div class="card-body">
+
+            <div class="row align-items-end g-3">
+
+                <!-- Semester Dropdown -->
+                <div class="col-md-4">
+
+                    <label for="semesterFilter" class="form-label fw-semibold">
+                        <i class="fa-solid fa-filter me-2"></i>
+                        Filter by Semester
+                    </label>
+
+                    <select id="semesterFilter" class="form-select">
+
+                        <option value="all">All Semesters</option>
+
+                        <% for(let i = 1; i <= 8; i++) { %>
+                            <option value="<%= i %>">
+                                Semester <%= i %>
+                            </option>
+                        <% } %>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Student Count -->
+                <div class="col-md-4">
+
+                    <label class="form-label fw-semibold">
+                        Students Found
+                    </label>
+
+                    <div class="form-control bg-light" id="studentCount">
+                        <%= students.length %> Students
+                    </div>
+
+                </div>
+
+
+                <!-- Reset Button -->
+                <div class="col-md-4">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary w-100"
+                            id="resetFilter">
+
+                        <i class="fa-solid fa-rotate-left me-2"></i>
+                        Reset Filter
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Students Table -->
+    <div class="card border-0 shadow-sm rounded-3">
+
+        <!-- Table Header -->
+        <div class="card-header bg-white py-3">
+
+            <h5 class="mb-0 fw-semibold">
+                <i class="fa-solid fa-users me-2"></i>
+                Student Directory
+            </h5>
+
+        </div>
+
+
+        <div class="card-body p-0">
+
+            <% if (students.length === 0) { %>
+
+                <!-- No Students Found -->
+                <div class="text-center py-5">
+
+                    <i class="fa-solid fa-user-graduate fa-3x text-muted mb-3"></i>
+
+                    <h5>No Students Found</h5>
+
+                    <p class="text-muted mb-0">
+                        There are currently no students in your department.
+                        Encourage your students to register and join the platform
+                        to access resources and support.
+                    </p>
+
+                </div>
+
+            <% } else { %>
+
+                <!-- Responsive Table -->
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th class="ps-4">#</th>
+
+                                <th>Student Name</th>
+
+                                <th>Email</th>
+
+                                <th>Department</th>
+
+                                <th>Semester</th>
+
+                                <th>Questions Posted</th>
+
+                                <th>Role</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="studentTableBody">
+
+                            <% students.forEach((student, index) => { %>
+
+                                <tr class="student-row"
+                                    data-semester="<%= student.semester || '' %>">
+
+
+                                    <!-- Serial Number -->
+                                    <td class="ps-4 text-muted">
+                                        <%= index + 1 %>
+                                    </td>
+
+
+                                    <!-- Student Name -->
+                                    <td>
+
+                                        <div class="d-flex align-items-center gap-2">
+
+                                            <div class="rounded-circle bg-primary-subtle text-primary d-flex justify-content-center align-items-center"
+                                                 style="width: 38px; height: 38px; min-width: 38px;">
+
+                                                <i class="fa-solid fa-user"></i>
+
+                                            </div>
+
+                                            <span class="fw-semibold">
+                                                <%= student.name || "N/A" %>
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- Email -->
+                                    <td>
+                                        <%= student.email || "N/A" %>
+                                    </td>
+
+
+                                    <!-- Department -->
+                                    <td>
+                                        <%= student.department || "N/A" %>
+                                    </td>
+
+
+                                    <!-- Semester -->
+                                    <td>
+
+                                        <% if (student.semester) { %>
+
+                                            <span class="badge bg-info-subtle text-info">
+                                                Semester <%= student.semester %>
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="text-muted">
+                                                N/A
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+
+                                    <!-- Questions Posted -->
+                                    <td>
+
+                                        <span class="badge bg-primary-subtle text-primary px-3 py-2">
+
+                                            <i class="fa-solid fa-circle-question me-1"></i>
+
+                                            <%= student.totalDoubts %>
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- Role -->
+                                    <td>
+
+                                        <span class="badge bg-success-subtle text-success">
+                                            Student
+                                        </span>
+
+                                    </td>
+
+
+                                </tr>
+
+                            <% }); %>
+
+
+                            <!-- No Matching Semester -->
+                            <tr id="noMatchingStudents" style="display: none;">
+
+                                <td colspan="7" class="text-center py-5">
+
+                                    <i class="fa-solid fa-user-slash fa-2x text-muted mb-3"></i>
+
+                                    <h6>No Students Found</h6>
+
+                                    <p class="text-muted mb-0">
+                                        No students are available in the selected semester.
+                                    </p>
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Semester Filtering JavaScript -->
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const semesterFilter = document.getElementById("semesterFilter");
+
+        const studentRows = document.querySelectorAll(".student-row");
+
+        const studentCount = document.getElementById("studentCount");
+
+        const resetFilter = document.getElementById("resetFilter");
+
+        const noMatchingStudents = document.getElementById("noMatchingStudents");
+
+
+        // Filter students based on semester
+        function filterStudents() {
+
+            const selectedSemester = semesterFilter.value;
+
+            let visibleCount = 0;
+
+
+            studentRows.forEach(row => {
+
+                const studentSemester = row.dataset.semester;
+
+                const matches =
+                    selectedSemester === "all" ||
+                    studentSemester === selectedSemester;
+
+
+                if (matches) {
+
+                    row.style.display = "";
+
+                    visibleCount++;
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+
+            // Update student count
+            studentCount.textContent =
+                visibleCount + (visibleCount === 1 ? " Student" : " Students");
+
+
+            // Show message if no matching students
+            if (noMatchingStudents) {
+
+                noMatchingStudents.style.display =
+                    visibleCount === 0 ? "table-row" : "none";
+
+            }
+
+        }
+
+
+        // Apply filter when semester changes
+        semesterFilter.addEventListener("change", filterStudents);
+
+
+        // Reset filter
+        resetFilter.addEventListener("click", function () {
+
+            semesterFilter.value = "all";
+
+            filterStudents();
+
+        });
+
+
+    });
+
+</script>
