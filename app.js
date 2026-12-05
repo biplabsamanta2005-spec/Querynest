@@ -17,9 +17,6 @@ const User=require("./models/user.js");
 const Department=require("./models/department.js");
 
 
-
-
-
 const doubtRouter=require("./routes/doubts.js");
 const studentRouter=require("./routes/student.js");
 const teacherRouter=require("./routes/teacher.js");

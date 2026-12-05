@@ -11,8 +11,14 @@ module.exports.index = async (req, res) => {
 };
 
 module.exports.createDoubt = async (req, res) => {
-    let doubt = new Doubt(req.body.doubt);
+    let doubtData = req.body.doubt;
+    
+    if (doubtData.subject === "Other") {
+        doubtData.subject = doubtData.otherSubject;
+    }
 
+    delete doubtData.otherSubject;
+    let doubt = new Doubt(doubtData);
     doubt.postedBy = res.locals.currUser._id;
 
     await doubt.save();
@@ -103,6 +109,10 @@ module.exports.createAnswer = async (req, res) => {
       await answer.save();
       doubt.answers.push(answer);
 
+      if (doubt.status !== "resolved") {
+        doubt.status = "answered";
+        }
+        
       await doubt.save();
       res.redirect("/doubts/" + req.params.id);
 

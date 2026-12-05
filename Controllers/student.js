@@ -10,6 +10,9 @@ module.exports.showDoubts=async(req,res)=>{
     if (sort === "open") {
         filter.status = "open";
     }
+    if (sort === "answered") {
+        filter.status = "answered";
+    }
     if (sort === "resolved") {
         filter.status = "resolved";
     }

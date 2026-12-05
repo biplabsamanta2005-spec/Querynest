@@ -12,7 +12,9 @@ const departments = [
             "Software Engineering",
             "Java",
             "Web Development",
-            "AI & ML"
+            "AI & ML",
+            "Cloud Computing",
+            "Cyber security"
         ]
     },
     {
@@ -26,7 +28,10 @@ const departments = [
             "Software Engineering",
             "Java",
             "Web Development",
-            "Cloud Computing"
+            "Cloud Computing",
+            "Cyber Security",
+            "Compiler Design",
+            "AI & ML"
         ]
     },
     {

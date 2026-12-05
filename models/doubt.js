@@ -32,7 +32,7 @@ const doubtSchema=new Schema({
     ],
     status: {
         type: String,
-        enum: ["open", "resolved"],     
+        enum: ["open", "resolved", "answered"],     
         default: "open",
     },
     views: {

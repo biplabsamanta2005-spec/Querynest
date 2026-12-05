@@ -64,7 +64,7 @@
                 <div class="row mb-3">
                     <div class="col-6">
                         <label class="form-label">Subject <span class="text-danger">*</span></label>
-                        <select name="doubt[subject]" class="form-select" required>
+                        <select name="doubt[subject]" id="subject" class="form-select" required>
                             <option value="" disabled selected>Select subject</option>
                             <option value="Node.js">Node.js</option>
                             <option value="MongoDB">MongoDB</option>
@@ -76,6 +76,16 @@
                             <option value="MATH">MATH</option>
                             <option value="Other">Other</option>
                         </select>
+                          <!--Other subject option-->
+                        <div id="otherSubjectBox" class="mt-2" style="display: none;">
+                            <input
+                                 type="text"
+                                name="doubt[otherSubject]"
+                                id="otherSubject"
+                                class="form-control"
+                                placeholder="Enter exact subject"
+                                >
+                        </div>
                     </div>
                     <div class="col-6">
                         <label class="form-label">Semester</label>
@@ -141,4 +151,28 @@
     </div>
 
 </div>
+
+
+<script>
+    const subjectSelect = document.getElementById("subject");
+    const otherSubjectBox = document.getElementById("otherSubjectBox");
+    const otherSubjectInput = document.getElementById("otherSubject");
+
+    subjectSelect.addEventListener("change", function () {
+
+        if (this.value === "Other") {
+            otherSubjectBox.style.display = "block";
+            otherSubjectInput.required = true;
+        } else {
+            otherSubjectBox.style.display = "none";
+            otherSubjectInput.required = false;
+            otherSubjectInput.value = "";
+        }
+
+    });
+</script>
+
+
+
+
 
