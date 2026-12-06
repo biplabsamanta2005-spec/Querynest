@@ -1,28 +1,355 @@
 <% layout("/layouts/boilerplate.ejs"); %>
 
-<div class="card  mb-3 ">
-            <%for(let doubt of doubts){%>
-                <div class=" container card-body">
-                    <div>
-                        <div class="doubt-title mb-2">
-                            <div class="doubt-title-text"><h4><a href="/doubts/<%=doubt._id%>"><%=doubt.title%></a></h4></div>
-                            <span class="<%= doubt.status === 'resolved' ? 'badge-resolved' : 'badge-open' %>"><%=doubt.status%></span>
-                        </div>
-                        <p><%=doubt.description%></p>
-                        <div class="doubt-meta mt-1">
-                            <span><i class="fa-solid fa-user"></i>&nbsp;<%=doubt.postedBy.name %></span>
-                            <span><i class="fa-solid fa-comment" style="color: rgb(182, 186, 182);"></i>&nbsp;<%= doubt.answers.length %> answers</span>
-                            <span><i class="fa-solid fa-eye"></i>&nbsp;<%=doubt.views%> views</span>
-                        </div>
-                        <div class="mt-2">
-                             <a href="/doubts/<%= doubt._id %>"
-                               class="btn btn-sm btn-outline-success">
-                                Answer this
-                                </a>
-                            </div>
-                    </div>
-                </div> 
-                <div class="mb-3"><hr></div>
+    <style>
+        .doubts-container {
+            max-width: 1100px;
+            margin: 35px auto;
+        }
 
-            <%}%>
+        .doubts-header {
+            background: linear-gradient(135deg, #0F9F78, #A7E3CE);
+            padding: 28px 30px;
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(15, 159, 120, 0.12);
+        }
+
+        .doubts-header h2 {
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .doubts-header p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 14px;
+        }
+
+        .doubt-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .doubt-card {
+            background: white;
+            border: 1px solid #e8edf4;
+            border-radius: 15px;
+            margin-bottom: 18px;
+            transition: all 0.25s ease;
+            overflow: hidden;
+        }
+
+        .doubt-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+            border-color: #a7e3ce;
+        }
+
+        .doubt-card-body {
+            padding: 22px 24px;
+        }
+
+        .doubt-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 15px 0 9px;
+        }
+
+        .doubt-title a {
+            color: #1e293b;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .doubt-title a:hover {
+            color: #0F9F78;
+        }
+
+        .author-avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #e0f5ed;
+            color: #087F5B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .author-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .author-label {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .doubt-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.75;
+            margin-bottom: 17px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .status-tag {
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .status-open {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .status-resolved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .doubt-stats {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .doubt-stats i {
+            margin-right: 5px;
+            color: #0F9F78;
+        }
+
+        .answer-btn {
+            background: #0F9F78;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .answer-btn:hover {
+            background: #087F5B;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 15px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 40px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h5 {
+            font-weight: 700;
+            color: #334155;
+        }
+
+        @media(max-width: 576px) {
+            .doubts-header {
+                padding: 22px;
+            }
+
+            .doubt-card-body {
+                padding: 17px;
+            }
+
+            .doubt-title {
+                font-size: 16px;
+            }
+
+            .doubt-stats {
+                gap: 12px;
+            }
+        }
+    </style>
+
+
+    <div class="container-fluid doubts-container">
+
+        <!-- HEADER -->
+        <div class="doubts-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-comments me-2"></i>
+                        Explore Doubts
+                    </h2>
+
+                    <p>
+                        Help others, share knowledge and grow together.
+                    </p>
+                </div>
+
+                <div class="doubt-count">
+                    <i class="fa-solid fa-layer-group me-2"></i>
+                    <%= doubts.length %> Doubts
+                </div>
+
+            </div>
+
         </div>
+
+
+        <!-- DOUBTS LIST -->
+
+        <% if(doubts.length===0) { %>
+
+            <div class="empty-state">
+
+                <i class="fa-regular fa-folder-open"></i>
+
+                <h5>No doubts available</h5>
+
+                <p class="text-muted small">
+                    There are no doubts to display right now.
+                </p>
+
+            </div>
+
+            <% } %>
+
+
+                <% doubts.forEach(doubt=> { %>
+
+                    <div class="doubt-card">
+
+                        <div class="doubt-card-body">
+
+                            <!-- AUTHOR DETAILS -->
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <div class="author-avatar">
+                                        <%= doubt.postedBy && doubt.postedBy.name ?
+                                            doubt.postedBy.name.charAt(0).toUpperCase() : "U" %>
+                                    </div>
+
+                                    <div>
+                                        <div class="author-name">
+                                            <%= doubt.postedBy ? doubt.postedBy.name : "Unknown" %>
+                                        </div>
+
+                                        <div class="author-label">
+                                            <i class="fa-regular fa-circle-question me-1"></i>
+                                            Asked a question
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+
+                                    <!-- STATUS BADGE -->
+                                    <span
+                                        class="status-tag <%= doubt.status === 'resolved' ? 'status-resolved' : 'status-open' %>">
+
+                                        <i class="fa-solid fa-circle me-1" style="font-size: 7px;"></i>
+
+                                        <%= doubt.status %>
+
+                                    </span>
+
+                                    <!-- URGENT BADGE -->
+                                    <% if(doubt.priority==="urgent" ) { %>
+
+                                        <span class="urgent-tag">
+                                            <i class="fa-solid fa-bolt me-1"></i>
+                                            Urgent
+                                        </span>
+
+                                        <% } %>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TITLE -->
+                            <h5 class="doubt-title">
+
+                                <a href="/doubts/<%= doubt._id %>">
+                                    <%= doubt.title %>
+                                </a>
+
+                            </h5>
+
+
+                            <!-- DESCRIPTION -->
+                            <p class="doubt-description">
+                                <%= doubt.description.length> 220
+                                    ? doubt.description.substring(0, 220) + "..."
+                                    : doubt.description %>
+                            </p>
+
+
+                            <hr class="my-3">
+
+
+                            <!-- FOOTER -->
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                                <div class="doubt-stats">
+
+                                    <span>
+                                        <i class="fa-solid fa-comments"></i>
+                                        <%= doubt.answers.length %> Answers
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-eye"></i>
+                                        <%= doubt.views %> Views
+                                    </span>
+
+                                </div>
+
+
+                                <a href="/doubts/<%= doubt._id %>" class="answer-btn">
+
+                                    <i class="fa-solid fa-pen-to-square me-1"></i>
+
+                                    Answer this
+
+                                    <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <% }) %>
+
+    </div>

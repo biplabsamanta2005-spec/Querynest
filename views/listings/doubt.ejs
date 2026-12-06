@@ -1,92 +1,856 @@
+
 <% layout("/layouts/boilerplate.ejs"); %>
-<body>
-    <div class="row mt-3">     
-        <!-- left sidebar -->
-        <div class="col-lg-2 d-none d-lg-block">
-            <!-- Search -->
-            <div class="sidebar-section mb-4">
-                <input type="text" class="form-control form-control-sm" placeholder=" Search doubts...">
+
+<style>
+    :root {
+        --primary-green: #0F9F78;
+        --dark-green: #087F5B;
+        --light-green: #A7E3CE;
+        --pale-green: #E6F7F1;
+        --soft-green: #F2FBF7;
+        --text-dark: #16352D;
+        --text-muted: #64748b;
+        --border-color: #e5eee9;
+    }
+
+    body {
+        background: #f6faf8;
+    }
+
+    .querynest-container {
+        max-width: 1500px;
+        margin: auto;
+    }
+
+    /* Welcome Banner */
+    .welcome-banner {
+        background: linear-gradient(135deg, #0F9F78, #A7E3CE);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin: 20px 0 25px;
+        box-shadow: 0 5px 20px rgba(15, 159, 120, 0.13);
+    }
+
+    .welcome-banner h2 {
+        font-weight: 750;
+    }
+
+    .welcome-banner p {
+        color: rgba(255,255,255,0.9);
+        margin-bottom: 0;
+    }
+
+    .banner-btn {
+        background: white;
+        color: var(--dark-green);
+        border-radius: 10px;
+        padding: 11px 19px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+    }
+
+    .banner-btn:hover {
+        background: var(--pale-green);
+        color: var(--text-dark);
+        transform: translateY(-2px);
+    }
+
+    /* Common Sidebar Cards */
+    .sidebar-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.035);
+        margin-bottom: 20px;
+    }
+
+    .sidebar-card .card-body {
+        padding: 19px;
+    }
+
+    .sidebar-title {
+        font-size: 14px;
+        font-weight: 750;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+    }
+
+    .sidebar-title i {
+        color: var(--primary-green) !important;
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #46645a;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 10px;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+
+    .sidebar-link:hover {
+        background: var(--pale-green);
+        color: var(--dark-green);
+        padding-left: 14px;
+    }
+
+    .sidebar-link i {
+        width: 17px;
+        text-align: center;
+        color: var(--primary-green);
+    }
+
+    .sidebar-search {
+        border-radius: 9px;
+        font-size: 12px;
+        padding: 11px;
+        border: 1px solid #dcebe4;
+    }
+
+    .sidebar-search:focus {
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 3px rgba(15,159,120,0.10);
+    }
+
+    /* Green Buttons */
+    .btn-green {
+        background: var(--primary-green);
+        color: white;
+        border: 1px solid var(--primary-green);
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn-green:hover {
+        background: var(--dark-green);
+        border-color: var(--dark-green);
+        color: white;
+    }
+
+    .btn-outline-green {
+        background: white;
+        color: var(--dark-green);
+        border: 1px solid var(--light-green);
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn-outline-green:hover {
+        background: var(--primary-green);
+        border-color: var(--primary-green);
+        color: white;
+    }
+
+    /* Feed Heading */
+    .feed-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        padding: 17px 20px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 3px 14px rgba(0,0,0,0.025);
+    }
+
+    .feed-heading h5 {
+        font-weight: 750;
+        color: var(--text-dark);
+        margin-bottom: 3px;
+    }
+
+    .question-count {
+        background: var(--pale-green);
+        color: var(--dark-green);
+        border: 1px solid #cceee0;
+        border-radius: 20px;
+        padding: 7px 13px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* Doubt Cards */
+    .doubt-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        margin-bottom: 18px;
+        transition: all 0.2s ease;
+        overflow: hidden;
+    }
+
+    .doubt-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--light-green);
+        box-shadow: 0 8px 24px rgba(15,159,120,0.09);
+    }
+
+    .doubt-card-body {
+        padding: 22px;
+    }
+
+    .author-avatar {
+        height: 42px;
+        width: 42px;
+        border-radius: 50%;
+        background: var(--pale-green);
+        color: var(--dark-green);
+        border: 1px solid #cceee0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        font-weight: 750;
+        flex-shrink: 0;
+    }
+
+    .author-name {
+        color: #334155;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .author-date {
+        color: #94a3b8;
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    .doubt-title {
+        color: var(--text-dark);
+        font-size: 18px;
+        font-weight: 700;
+        margin: 17px 0 9px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .doubt-title a {
+        color: inherit;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .doubt-title a:hover {
+        color: var(--primary-green);
+    }
+
+    .doubt-description {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.75;
+        margin-bottom: 17px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    /* Badges */
+    .subject-badge {
+        background: var(--pale-green);
+        color: var(--dark-green);
+        border: 1px solid #d4eee3;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: capitalize;
+    }
+
+    .status-open {
+        background: #fff7ed;
+        color: #ea580c;
+    }
+
+    .status-answered {
+        background: #e6f7f1;
+        color: #087F5B;
+    }
+
+    .status-resolved {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .priority-badge {
+        background: #fee2e2;
+        color: #dc2626;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .semester-badge {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    /* Doubt Statistics */
+    .doubt-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .doubt-meta i {
+        color: var(--primary-green);
+        margin-right: 4px;
+    }
+
+    .view-btn {
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 14px;
+        white-space: nowrap;
+    }
+
+    /* Popular Tags */
+    .tag-badge {
+        display: inline-block;
+        background: var(--pale-green);
+        color: var(--dark-green);
+        border: 1px solid #d4eee3;
+        padding: 7px 11px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        margin: 3px;
+    }
+
+    /* Login CTA */
+    .login-cta {
+        background: linear-gradient(145deg, #f0faf5, #e6f7f1);
+        border: 1px solid #d4eee3;
+    }
+
+    .login-cta h6 {
+        font-weight: 700;
+        color: var(--dark-green);
+    }
+
+    /* Empty State */
+    .empty-state {
+        background: white;
+        border: 1px dashed #b7dcca;
+        border-radius: 15px;
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .empty-state i {
+        font-size: 40px;
+        color: var(--primary-green);
+        margin-bottom: 15px;
+    }
+
+    .empty-state h5 {
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+
+    /* Responsive */
+    @media(max-width: 991px) {
+        .welcome-banner {
+            padding: 23px;
+        }
+    }
+
+    @media(max-width: 576px) {
+        .welcome-banner {
+            padding: 20px;
+        }
+
+        .welcome-banner h2 {
+            font-size: 22px;
+        }
+
+        .doubt-card-body {
+            padding: 17px;
+        }
+
+        .doubt-title {
+            font-size: 16px;
+        }
+
+        .feed-heading {
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .doubt-meta {
+            gap: 12px;
+        }
+
+        .view-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="container-fluid querynest-container">
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <h2 class="mb-2">
+                    <i class="fa-solid fa-graduation-cap me-2"></i>
+                    Welcome to QueryNest
+                </h2>
+
+                <p>
+                    Learn together, share knowledge and solve doubts.
+                </p>
             </div>
 
-            <!-- Filter by Subject -->
-            <div class="sidebar-section mb-4">
-                <h6 class="sidebar-title">Subjects</h6>
-                <ul class="list-unstyled">
-                    <li><a href="/doubt?subject=Node.js">Node.js</a></li>
-                    <li><a href="/doubt?subject=MongoDB">MongoDB</a></li>
-                    <li><a href="/doubt?subject=React">React</a></li>
-                    <li><a href="/doubt?subject=DBMS">DBMS</a></li>
-                    <li><a href="/doubt?subject=OS">OS</a></li>
-                    <li><a href="/doubt?subject=DSA">DSA</a></li>
-                </ul>
+            <% if(currUser) { %>
+                <a href="/doubts/new" class="banner-btn">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    Ask a Doubt
+                </a>
+            <% } else { %>
+                <a href="/signup" class="banner-btn">
+                    Join Community
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            <% } %>
+
+        </div>
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="col-lg-2 col-md-3">
+
+            <!-- SEARCH -->
+            <div class="sidebar-card">
+                <div class="card-body">
+
+                    <h6 class="sidebar-title">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>
+                        Search
+                    </h6>
+
+                    <form action="/doubt" method="GET">
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control sidebar-search"
+                            placeholder="Search doubts...">
+
+                        <button class="btn btn-green btn-sm w-100 mt-2">
+                            Search Doubts
+                        </button>
+                    </form>
+
+                </div>
             </div>
 
-            <!-- Filter by Status -->
-            <div class="sidebar-section mb-4">
-                <h6 class="sidebar-title">Status</h6>
-                <ul class="list-unstyled">
-                    <li><a href="/doubt?status=open"> Open</a></li>
-                    <li><a href="/doubt?status=resolved">Resolved</a></li>
-                </ul>
+
+            <!-- SUBJECTS -->
+            <div class="sidebar-card">
+                <div class="card-body">
+
+                    <h6 class="sidebar-title">
+                        <i class="fa-solid fa-book-open me-2"></i>
+                        Explore Subjects
+                    </h6>
+
+                    <a href="/doubt?subject=Node.js" class="sidebar-link">
+                        <i class="fa-brands fa-node-js"></i>
+                        Node.js
+                    </a>
+
+                    <a href="/doubt?subject=MongoDB" class="sidebar-link">
+                        <i class="fa-solid fa-database"></i>
+                        MongoDB
+                    </a>
+
+                    <a href="/doubt?subject=React" class="sidebar-link">
+                        <i class="fa-brands fa-react"></i>
+                        React
+                    </a>
+
+                    <a href="/doubt?subject=DBMS" class="sidebar-link">
+                        <i class="fa-solid fa-table"></i>
+                        DBMS
+                    </a>
+
+                    <a href="/doubt?subject=OS" class="sidebar-link">
+                        <i class="fa-solid fa-desktop"></i>
+                        Operating Systems
+                    </a>
+
+                    <a href="/doubt?subject=DSA" class="sidebar-link">
+                        <i class="fa-solid fa-code"></i>
+                        DSA
+                    </a>
+
+                </div>
             </div>
 
-            <!-- Filter by Semester -->
-            <div class="sidebar-section mb-4">
-                <h6 class="sidebar-title">Semester</h6>
-                <ul class="list-unstyled">
-                    <li><a href="/doubt?semester=4">Semester 4</a></li>
-                    <li><a href="/doubt?semester=5">Semester 5</a></li>
-                    <li><a href="/doubt?semester=6">Semester 6</a></li>
-                    <li><a href="/doubt?semester=7">Semester 7</a></li>
-                </ul>
+
+            <!-- STATUS -->
+            <div class="sidebar-card">
+                <div class="card-body">
+
+                    <h6 class="sidebar-title">
+                        <i class="fa-solid fa-filter me-2"></i>
+                        Filter by Status
+                    </h6>
+
+                    <a href="/doubt?sort=open" class="sidebar-link">
+                        <i class="fa-solid fa-circle-dot"></i>
+                        Open Questions
+                    </a>
+
+                    <a href="/doubt?sort=answered" class="sidebar-link">
+                        <i class="fa-solid fa-comments"></i>
+                        Answered
+                    </a>
+
+                    <a href="/doubt?sort=resolved" class="sidebar-link">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Resolved
+                    </a>
+
+                </div>
             </div>
+
+
+            <!-- SEMESTER -->
+            <div class="sidebar-card">
+                <div class="card-body">
+
+                    <h6 class="sidebar-title">
+                        <i class="fa-solid fa-graduation-cap me-2"></i>
+                        Semester
+                    </h6>
+
+                    <% [4, 5, 6, 7].forEach(semester => { %>
+                        <a href="/doubt?semester=<%= semester %>" class="sidebar-link">
+                            <i class="fa-solid fa-book"></i>
+                            Semester <%= semester %>
+                        </a>
+                    <% }) %>
+
+                </div>
+            </div>
+
         </div>
 
-        <!-- MAIN FEED → your existing code goes here, just wrapped in col-8 -->
-        <div class="col-12 col-lg-8">
-            <%for(let doubt of doubts){%>
-                <div class="row mt-3">
-                    <div>
-                        <div class="doubt-title mt-3 mb-2">
-                            <div class="doubt-title-text"><h4><a href="/doubts/<%=doubt._id%>"><%=doubt.title%></a></h4></div>
-                            <span class="<%= doubt.status === 'resolved' ? 'badge-resolved' : 'badge-open' %>"><%=doubt.status%></span>
+
+        <!-- MAIN DOUBTS FEED -->
+        <div class="col-lg-8 col-md-9">
+
+            <!-- FEED HEADER -->
+            <div class="feed-heading">
+
+                <div>
+                    <h5>
+                        <i class="fa-solid fa-layer-group me-2" style="color: var(--primary-green);"></i>
+                        Community Feed
+                    </h5>
+
+                    <small class="text-muted">
+                        Explore questions shared by learners
+                    </small>
+                </div>
+
+                <span class="question-count">
+                    <i class="fa-solid fa-comments me-1"></i>
+                    <%= doubts.length %> Questions
+                </span>
+
+            </div>
+
+
+            <!-- DOUBTS LIST -->
+            <% if(doubts.length === 0) { %>
+
+                <div class="empty-state">
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    <h5>No doubts available</h5>
+
+                    <p class="text-muted small">
+                        There are no questions to display right now.
+                    </p>
+
+                    <% if(currUser) { %>
+                        <a href="/doubts/new" class="btn btn-green btn-sm mt-2">
+                            <i class="fa-solid fa-plus me-1"></i>
+                            Ask the First Doubt
+                        </a>
+                    <% } %>
+                </div>
+
+            <% } %>
+
+
+            <% for(let doubt of doubts) { %>
+
+                <div class="doubt-card">
+                    <div class="doubt-card-body">
+
+                        <!-- AUTHOR INFORMATION -->
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                            <div class="d-flex align-items-center gap-2">
+
+                                <div class="author-avatar">
+                                    <%= doubt.postedBy && doubt.postedBy.name
+                                        ? doubt.postedBy.name.charAt(0).toUpperCase()
+                                        : "U" %>
+                                </div>
+
+                                <div>
+                                    <div class="author-name">
+                                        <%= doubt.postedBy
+                                            ? doubt.postedBy.name
+                                            : "Unknown" %>
+                                    </div>
+
+                                    <div class="author-date">
+                                        <i class="fa-regular fa-clock me-1"></i>
+                                        <%= doubt.createdAt
+                                            ? doubt.createdAt.toDateString()
+                                            : "Date unavailable" %>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <span class="subject-badge">
+                                <i class="fa-solid fa-book me-1"></i>
+                                <%= doubt.subject || "General" %>
+                            </span>
+
                         </div>
-                        <p><%=doubt.description%></p>
-                        <div class="doubt-meta mt-1">
-                            <span><i class="fa-solid fa-user"></i>&nbsp;<%=doubt.postedBy.name %></span>
-                            <span><i class="fa-solid fa-comment" style="color: rgb(182, 186, 182);"></i>&nbsp;<%= doubt.answers.length %> answers</span>
-                            <span><i class="fa-solid fa-eye"></i>&nbsp;<%=doubt.views%> views</span>
+
+
+                        <!-- DOUBT TITLE -->
+                        <div class="doubt-title">
+                            <a href="/doubts/<%= doubt._id %>">
+                                <%= doubt.title %>
+                            </a>
                         </div>
+
+
+                        <!-- DESCRIPTION -->
+                        <p class="doubt-description">
+                            <%= doubt.description && doubt.description.length > 200
+                                ? doubt.description.substring(0, 200) + "..."
+                                : doubt.description %>
+                        </p>
+
+
+                        <!-- STATUS AND PRIORITY -->
+                        <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+
+                            <span class="status-badge
+                                <%= doubt.status === 'resolved'
+                                    ? 'status-resolved'
+                                    : doubt.status === 'answered'
+                                    ? 'status-answered'
+                                    : 'status-open' %>">
+
+                                <i class="fa-solid fa-circle me-1"
+                                   style="font-size: 7px;"></i>
+
+                                <%= doubt.status %>
+                            </span>
+
+                            <% if(doubt.priority === "urgent") { %>
+                                <span class="priority-badge">
+                                    <i class="fa-solid fa-bolt me-1"></i>
+                                    Urgent
+                                </span>
+                            <% } %>
+
+                            <% if(doubt.semester) { %>
+                                <span class="semester-badge">
+                                    Semester <%= doubt.semester %>
+                                </span>
+                            <% } %>
+
+                        </div>
+
+
+                        <hr class="my-3" style="border-color: var(--border-color);">
+
+
+                        <!-- CARD FOOTER -->
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                            <div class="doubt-meta">
+
+                                <span>
+                                    <i class="fa-solid fa-comments"></i>
+                                    <%= doubt.answers ? doubt.answers.length : 0 %> Answers
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-eye"></i>
+                                    <%= doubt.views || 0 %> Views
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                    <%= doubt.upvotes ? doubt.upvotes.length : 0 %> Upvotes
+                                </span>
+
+                            </div>
+
+                            <a href="/doubts/<%= doubt._id %>"
+                               class="btn btn-outline-green view-btn">
+
+                                View Discussion
+                                <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                            </a>
+
+                        </div>
+
                     </div>
                 </div>
-                <hr>
-            <%}%>
+
+            <% } %>
+
         </div>
 
+
         <!-- RIGHT SIDEBAR -->
-        <div class="col-lg-2 d-none d-lg-block">
-            <!-- Login CTA -->
-             <% if(!currUser){%>
-            <div class="sidebar-section mb-4 p-3 login-cta">
-                <h6>Join QueryNest</h6>
-                <p class="small text-muted">Login to ask doubts, post answers and earn reputation.</p>
-                <a href="/login" class="btn btn-sm btn-success w-100 mb-2">Login</a>
-                <a href="/signup" class="btn btn-sm btn-outline-success w-100">Register</a>
-            </div>
-            <%}%>
-            <!-- Popular Tags -->
-            <div class="sidebar-section mb-4">
-                <h6 class="sidebar-title">Popular Tags</h6>
-                <div class="d-flex flex-wrap gap-1">
-                    <span class="tag-badge">JWT</span>
-                    <span class="tag-badge">aggregation</span>
-                    <span class="tag-badge">hooks</span>
-                    <span class="tag-badge">ACID</span>
-                    <span class="tag-badge">BFS</span>
-                    <span class="tag-badge">sorting</span>
+        <div class="col-lg-2">
+
+            <!-- LOGIN / REGISTER -->
+            <% if(!currUser) { %>
+
+                <div class="sidebar-card login-cta">
+                    <div class="card-body">
+
+                        <div class="text-center mb-3">
+                            <i class="fa-solid fa-users"
+                               style="font-size: 35px; color: var(--primary-green);"></i>
+                        </div>
+
+                        <h6>Join QueryNest</h6>
+
+                        <p class="small text-muted">
+                            Login to ask doubts, post answers and become part of our learning community.
+                        </p>
+
+                        <a href="/login" class="btn btn-green btn-sm w-100 mb-2">
+                            Login
+                        </a>
+
+                        <a href="/signup" class="btn btn-outline-green btn-sm w-100">
+                            Create Account
+                        </a>
+
+                    </div>
+                </div>
+
+            <% } else { %>
+
+                <div class="sidebar-card">
+                    <div class="card-body">
+
+                        <h6 class="sidebar-title">
+                            <i class="fa-solid fa-bolt me-2"></i>
+                            Quick Actions
+                        </h6>
+
+                        <a href="/doubts/new" class="sidebar-link">
+                            <i class="fa-solid fa-circle-plus"></i>
+                            Ask a Doubt
+                        </a>
+
+                        <a href="/logout" class="sidebar-link">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Logout
+                        </a>
+
+                    </div>
+                </div>
+
+            <% } %>
+
+
+            <!-- POPULAR TAGS -->
+            <div class="sidebar-card">
+                <div class="card-body">
+
+                    <h6 class="sidebar-title">
+                        <i class="fa-solid fa-hashtag me-2"></i>
+                        Popular Tags
+                    </h6>
+
+                    <div class="d-flex flex-wrap">
+                        <span class="tag-badge">JWT</span>
+                        <span class="tag-badge">Aggregation</span>
+                        <span class="tag-badge">Hooks</span>
+                        <span class="tag-badge">ACID</span>
+                        <span class="tag-badge">BFS</span>
+                        <span class="tag-badge">Sorting</span>
+                        <span class="tag-badge">Express</span>
+                        <span class="tag-badge">MongoDB</span>
+                    </div>
+
                 </div>
             </div>
+
+
+            <!-- COMMUNITY MESSAGE -->
+            <div class="sidebar-card">
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-lightbulb mb-3"
+                       style="font-size: 30px; color: var(--primary-green);"></i>
+
+                    <h6 class="fw-bold" style="color: var(--text-dark);">
+                        Keep Learning!
+                    </h6>
+
+                    <p class="text-muted small mb-0">
+                        Every doubt you solve makes the community stronger.
+                    </p>
+
+                </div>
+            </div>
+
         </div>
 
     </div>
-</body>
+</div>

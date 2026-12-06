@@ -1,134 +1,388 @@
+
 <% layout("/layouts/boilerplate.ejs"); %>
 
-<div class="row mt-5">
-    <div class="col-6 offset-3">
-        
+<style>
+    :root {
+        --primary-green: #0F9F78;
+        --dark-green: #087F5B;
+        --light-green: #A7E3CE;
+        --pale-green: #E6F7F1;
+        --soft-green: #F2FBF7;
+        --text-dark: #16352D;
+        --text-muted: #64748b;
+        --border-color: #DCEDE5;
+    }
+
+    .login-page {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        background: var(--soft-green);
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 470px;
+    }
+
+    .login-heading h2 {
+        color: var(--text-dark);
+        font-weight: 700;
+    }
+
+    .login-heading .brand-name {
+        color: var(--primary-green);
+    }
+
+    .login-heading p {
+        color: var(--text-muted);
+    }
+
+    .login-card {
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 8px 30px rgba(15, 159, 120, 0.08);
+    }
+
+    .login-card .card-body {
+        padding: 35px;
+    }
+
+    .form-label {
+        color: var(--text-dark);
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 3px rgba(15, 159, 120, 0.12);
+    }
+
+    /* Role selection */
+    .role-option {
+        flex: 1;
+        position: relative;
+    }
+
+    .role-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .role-option label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 13px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        cursor: pointer;
+        color: var(--text-dark);
+        background: #fff;
+        transition: 0.2s ease;
+        margin: 0;
+    }
+
+    .role-option label:hover {
+        background: var(--soft-green);
+        border-color: var(--light-green);
+    }
+
+    .role-option input:checked + label {
+        background: var(--pale-green);
+        border-color: var(--primary-green);
+        color: var(--dark-green);
+        font-weight: 600;
+    }
+
+    .role-option input:focus-visible + label {
+        outline: 3px solid rgba(15, 159, 120, 0.25);
+    }
+
+    /* Password toggle */
+    .password-toggle {
+        border-color: var(--border-color);
+        color: var(--text-muted);
+        background: #fff;
+    }
+
+    .password-toggle:hover {
+        background: var(--pale-green);
+        color: var(--dark-green);
+        border-color: var(--primary-green);
+    }
+
+    /* Login button */
+    .login-btn {
+        background: var(--primary-green);
+        border: none;
+        color: #fff;
+        border-radius: 9px;
+        padding: 12px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .login-btn:hover {
+        background: var(--dark-green);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .register-link {
+        color: var(--primary-green);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .register-link:hover {
+        color: var(--dark-green);
+        text-decoration: underline;
+    }
+
+    @media (max-width: 576px) {
+        .login-card .card-body {
+            padding: 25px 20px;
+        }
+
+        .login-heading h2 {
+            font-size: 25px;
+        }
+    }
+</style>
+
+<div class="login-page">
+
+    <div class="login-container">
+
         <!-- Header -->
-        <div class="text-center mb-4">
-            <h2>Welcome to <span class="text-success">QueryNest</span></h2>
-            <p class="text-muted">Login to continue</p>
+        <div class="login-heading text-center mb-4">
+
+            <h2>
+                Welcome to <span class="brand-name">QueryNest</span>
+            </h2>
+
+            <p class="mb-0">
+                Login to continue your learning journey
+            </p>
+
         </div>
 
-        <!-- Card -->
-        <div class="card shadow-sm border-0">
-            <div class="card-body p-4">
+        <!-- Login Card -->
+        <div class="card login-card">
 
-                <form action="/login" method="post" class="needs-validation" novalidate>
-                    
+            <div class="card-body">
+
+                <form action="/login" method="post"
+                    class="needs-validation" novalidate>
+
                     <!-- Role Selection -->
                     <div class="mb-4">
-                        <label class="form-label fw-bold">Login as</label>
-                        <div class="d-flex gap-4">
 
-                            <div class="form-check">
-                                <input 
-                                    class="form-check-input" 
-                                    type="radio" 
-                                    name="role" 
-                                    id="studentRole" 
-                                    value="student" 
+                        <label class="form-label d-block mb-2">
+                            Login as
+                        </label>
+
+                        <div class="d-flex gap-3">
+
+                            <div class="role-option">
+
+                                <input
+                                    type="radio"
+                                    name="role"
+                                    id="studentRole"
+                                    value="student"
                                     checked
                                     required
                                 />
-                                <label class="form-check-label" for="studentRole">
-                                     Student
+
+                                <label for="studentRole">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                    Student
                                 </label>
+
                             </div>
 
-                            <div class="form-check">
-                                <input 
-                                    class="form-check-input" 
-                                    type="radio" 
-                                    name="role" 
-                                    id="teacherRole" 
+                            <div class="role-option">
+
+                                <input
+                                    type="radio"
+                                    name="role"
+                                    id="teacherRole"
                                     value="teacher"
                                     required
                                 />
-                                <label class="form-check-label" for="teacherRole">
-                                     Teacher
+
+                                <label for="teacherRole">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                    Teacher
                                 </label>
+
                             </div>
 
                         </div>
+
                     </div>
 
                     <!-- Email -->
                     <div class="mb-3">
-                        <label for="username" class="form-label fw-bold">Email</label>
-                        <input 
-                            type="email" 
+
+                        <label for="email" class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
                             name="email"
-                            id="username"
+                            id="email"
                             class="form-control"
                             placeholder="Enter your email"
-                            required 
+                            autocomplete="username"
+                            required
                         />
-                        <div class="invalid-feedback">Please enter a valid email.</div>
+
+                        <div class="invalid-feedback">
+                            Please enter a valid email address.
+                        </div>
+
                     </div>
 
                     <!-- Password -->
                     <div class="mb-4">
-                        <label for="password" class="form-label fw-bold">Password</label>
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
                         <div class="input-group">
-                            <input 
-                                type="password" 
+
+                            <input
+                                type="password"
                                 name="password"
                                 id="password"
                                 class="form-control"
                                 placeholder="Enter your password"
+                                autocomplete="current-password"
                                 required
                             />
-                            <!-- Show/Hide password toggle -->
-                            <button 
-                                class="btn btn-outline-secondary" 
-                                type="button" 
-                                id="togglePassword">
-                               <i class="fa-solid fa-eye"></i>
+
+                            <button
+                                class="btn password-toggle"
+                                type="button"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                <i class="fa-solid fa-eye"
+                                    id="passwordIcon"></i>
                             </button>
+
+                            <div class="invalid-feedback">
+                                Please enter your password.
+                            </div>
+
                         </div>
-                        <div class="invalid-feedback">Please enter your password.</div>
+
                     </div>
 
-                    <!-- Submit -->
+                    <!-- Login Button -->
                     <div class="d-grid">
-                        <button class="btn btn-success btn-lg">Login</button>
+
+                        <button type="submit" class="btn login-btn">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                            Login
+                        </button>
+
                     </div>
 
                     <!-- Register Link -->
-                    <div class="text-center mt-3">
+                    <div class="text-center mt-4">
+
                         <small class="text-muted">
-                            Don't have an account? 
-                            <a href="/signup" class="text-success">Register here</a>
+                            Don't have an account?
+                            <a href="/signup" class="register-link">
+                                Register here
+                            </a>
                         </small>
+
                     </div>
 
                 </form>
+
             </div>
+
         </div>
 
+        <p class="text-center text-muted mt-3 small">
+            Learn together. Share knowledge. Grow together.
+        </p>
+
     </div>
+
 </div>
 
-<!-- Show/Hide Password Script -->
+<!-- JavaScript -->
 <script>
+
     // Bootstrap form validation
     (() => {
+
         const forms = document.querySelectorAll('.needs-validation');
+
         Array.from(forms).forEach(form => {
+
             form.addEventListener('submit', event => {
+
                 if (!form.checkValidity()) {
                     event.preventDefault();
                     event.stopPropagation();
                 }
+
                 form.classList.add('was-validated');
+
             }, false);
+
         });
+
     })();
 
-    // Toggle password visibility
-    document.getElementById('togglePassword').addEventListener('click', () => {
-        const passwordInput = document.getElementById('password');
-        const type = passwordInput.type === 'password' ? 'text' : 'password';
-        passwordInput.type = type;
+
+    // Show / Hide Password
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('passwordIcon');
+
+    togglePassword.addEventListener('click', () => {
+
+        const isPassword = passwordInput.type === 'password';
+
+        passwordInput.type = isPassword ? 'text' : 'password';
+
+        passwordIcon.classList.toggle('fa-eye', !isPassword);
+        passwordIcon.classList.toggle('fa-eye-slash', isPassword);
+
+        togglePassword.setAttribute(
+            'aria-label',
+            isPassword ? 'Hide password' : 'Show password'
+        );
+
+        togglePassword.setAttribute(
+            'aria-pressed',
+            String(isPassword)
+        );
+
     });
+
 </script>

@@ -1,25 +1,49 @@
 const User=require("../models/user.js");
 const Doubt = require("../models/doubt.js");
 
-module.exports.showDoubts=async(req,res)=>{
+module.exports.showDoubts = async (req, res) => {
     let { mine, sort } = req.query;
-    let filter = {};
+
+    // STEP 1: Find students from the logged-in student's department
+    const students = await User.find({
+        role: "student",
+        department: req.user.department
+    }).select("_id");
+
+    const studentIds = students.map(student => student._id);
+
+    // STEP 2: Restrict doubts to those students
+    let filter = {
+        postedBy: { $in: studentIds }
+    };
+
+    // STEP 3: Apply existing filters
     if (mine === "true") {
         filter.postedBy = req.user._id;
     }
+
     if (sort === "open") {
         filter.status = "open";
     }
+
     if (sort === "answered") {
         filter.status = "answered";
     }
+
     if (sort === "resolved") {
         filter.status = "resolved";
     }
-    let doubts = await Doubt.find(filter).populate("postedBy")
+
+    // STEP 4: Fetch department-specific doubts
+    let doubts = await Doubt.find(filter)
+        .populate("postedBy");
+
+    // STEP 5: Apply most-voted sorting
     if (sort === "mostVoted") {
         doubts.sort((a, b) => b.upvotes.length - a.upvotes.length);
     }
+
+    // STEP 6: Render student doubts page
     res.render("listings/student.ejs", {
         doubts,
         mine,

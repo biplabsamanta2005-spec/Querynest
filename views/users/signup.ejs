@@ -1,163 +1,667 @@
+
 <% layout("/layouts/boilerplate.ejs"); %>
 
-<div class="row mt-3">
-    <h1 class="col-12 col-md-8 offset-md-2 text-center">Signup on QueryNest</h1>
+<style>
+    :root {
+        --primary-green: #0F9F78;
+        --dark-green: #087F5B;
+        --light-green: #A7E3CE;
+        --pale-green: #E6F7F1;
+        --soft-green: #F2FBF7;
+        --text-dark: #16352D;
+        --text-muted: #64748b;
+        --border-color: #DCEDE5;
+    }
 
-    <div class="col-12 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
-        <form action="/signup" method="post"  class="needs-validation" novalidate>
+    .signup-page {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        background: var(--soft-green);
+    }
 
-            <!-- Name -->
-            <div class="mb-3">
-                <label for="name" class="form-label">Name</label>
-                <input 
-                    type="text" 
-                    name="name"
-                    id="name"
-                    class="form-control"
-                    required
-                />
-                <div class="valid-feedback">Looks good</div>
+    .signup-container {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .signup-heading h2 {
+        color: var(--text-dark);
+        font-weight: 700;
+    }
+
+    .signup-heading .brand-name {
+        color: var(--primary-green);
+    }
+
+    .signup-heading p {
+        color: var(--text-muted);
+    }
+
+    .signup-card {
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 8px 30px rgba(15, 159, 120, 0.08);
+    }
+
+    .signup-card .card-body {
+        padding: 32px;
+    }
+
+    .form-label {
+        color: var(--text-dark);
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 3px rgba(15, 159, 120, 0.12);
+    }
+
+    /* Role selection */
+    .role-option {
+        flex: 1;
+        position: relative;
+    }
+
+    .role-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .role-option label {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        padding: 13px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        cursor: pointer;
+        background: #fff;
+        color: var(--text-dark);
+        transition: 0.2s ease;
+        margin: 0;
+    }
+
+    .role-option label:hover {
+        background: var(--soft-green);
+        border-color: var(--light-green);
+    }
+
+    .role-option input:checked + label {
+        background: var(--pale-green);
+        border-color: var(--primary-green);
+        color: var(--dark-green);
+        font-weight: 600;
+    }
+
+    .role-option input:focus-visible + label {
+        outline: 3px solid rgba(15, 159, 120, 0.25);
+    }
+
+    /* Teacher subjects */
+    .subjects-box {
+        background: var(--soft-green);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    .subjects-box .form-check {
+        background: #fff;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 9px 12px 9px 35px;
+        margin: 0;
+    }
+
+    .form-check-input:checked {
+        background-color: var(--primary-green);
+        border-color: var(--primary-green);
+    }
+
+    .form-check-input:focus {
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 3px rgba(15, 159, 120, 0.12);
+    }
+
+    /* Submit button */
+    .signup-btn {
+        background: var(--primary-green);
+        border: none;
+        color: #fff;
+        border-radius: 9px;
+        padding: 12px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .signup-btn:hover {
+        background: var(--dark-green);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .login-link {
+        color: var(--primary-green);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-link:hover {
+        color: var(--dark-green);
+        text-decoration: underline;
+    }
+
+    .field-divider {
+        border-top: 1px solid var(--border-color);
+        margin: 22px 0;
+    }
+
+    @media (max-width: 576px) {
+        .signup-card .card-body {
+            padding: 23px 18px;
+        }
+
+        .signup-heading h2 {
+            font-size: 25px;
+        }
+    }
+</style>
+
+
+<div class="signup-page">
+
+    <div class="signup-container">
+
+        <!-- Header -->
+        <div class="signup-heading text-center mb-4">
+
+            <h2>
+                Join <span class="brand-name">QueryNest</span>
+            </h2>
+
+            <p class="mb-0">
+                Create your account and start learning together
+            </p>
+
+        </div>
+
+
+        <!-- Signup Card -->
+        <div class="card signup-card">
+
+            <div class="card-body">
+
+                <form action="/signup" method="post"
+                    class="needs-validation" novalidate>
+
+                    <!-- Name -->
+                    <div class="mb-3">
+
+                        <label for="name" class="form-label">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            id="name"
+                            class="form-control"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        />
+
+                        <div class="invalid-feedback">
+                            Please enter your name.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="mb-3">
+
+                        <label for="email" class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        />
+
+                        <div class="invalid-feedback">
+                            Please enter a valid email address.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="mb-3">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            class="form-control"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        />
+
+                        <div class="invalid-feedback">
+                            Please enter a password.
+                        </div>
+
+                    </div>
+
+
+                    <div class="field-divider"></div>
+
+
+                    <!-- Role -->
+                    <div class="mb-3">
+
+                        <label class="form-label d-block mb-2">
+                            Register as
+                        </label>
+
+                        <div class="d-flex gap-3">
+
+                            <div class="role-option">
+
+                                <input
+                                    type="radio"
+                                    name="role"
+                                    id="studentRole"
+                                    value="student"
+                                    required
+                                />
+
+                                <label for="studentRole">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                    Student
+                                </label>
+
+                            </div>
+
+                            <div class="role-option">
+
+                                <input
+                                    type="radio"
+                                    name="role"
+                                    id="teacherRole"
+                                    value="teacher"
+                                    required
+                                />
+
+                                <label for="teacherRole">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                    Teacher
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="invalid-feedback">
+                            Please select your role.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Semester and Department -->
+                    <div class="row">
+
+                        <!-- Semester -->
+                        <div class="col-12 col-md-6 mb-3"
+                            id="semesterField">
+
+                            <label for="semester" class="form-label">
+                                Semester
+                            </label>
+
+                            <select
+                                name="semester"
+                                id="semester"
+                                class="form-select"
+                            >
+
+                                <option value="">Select Semester</option>
+
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Department -->
+                        <div class="col-12 col-md-6 mb-3">
+
+                            <label for="department" class="form-label">
+                                Department
+                            </label>
+
+                            <select
+                                name="department"
+                                id="department"
+                                class="form-select"
+                                required
+                            >
+
+                                <option value="">Select Department</option>
+
+                                <option value="CSE">CSE</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                                <option value="EE">EE</option>
+                                <option value="CIVIL">CIVIL</option>
+                                <option value="MECHANICAL">MECHANICAL</option>
+                                <option value="BCA">BCA</option>
+                                <option value="CSE AI&ML">CSE AI&ML</option>
+                                <option value="CSBS">CSBS</option>
+
+                            </select>
+
+                            <div class="invalid-feedback">
+                                Please select your department.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Teacher Subjects -->
+                    <div class="mb-4" id="subjectField"
+                        style="display: none;">
+
+                        <label class="form-label">
+                            Subjects You Teach
+                        </label>
+
+                        <div class="subjects-box">
+
+                            <div id="subjectsContainer"
+                                class="d-flex flex-wrap gap-2">
+
+                                <small class="text-muted">
+                                    Select your department to load subjects.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <div class="d-grid">
+
+                        <button type="submit" class="btn signup-btn">
+
+                            <i class="fa-solid fa-user-plus me-2"></i>
+                            Create Account
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Login Link -->
+                    <div class="text-center mt-4">
+
+                        <small class="text-muted">
+                            Already have an account?
+
+                            <a href="/login" class="login-link">
+                                Login here
+                            </a>
+                        </small>
+
+                    </div>
+
+                </form>
+
             </div>
 
-            <!-- Email -->
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input 
-                    type="email" 
-                    name="email"
-                    id="email"
-                    class="form-control"
-                    required
-                />
-            </div>
+        </div>
 
-            <!-- Password -->
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input 
-                    type="password" 
-                    name="password"
-                    id="password"
-                    class="form-control"
-                    required
-                />
-            </div>
 
-            <!-- Role Dropdown -->
-            <div class="row">
-    
-    <!-- Role -->
-    <div class="col-12 col-md-6 mb-3">
-        <label for="role" class="form-label">Role</label>
-        <select name="role" id="role" class="form-select" required>
-            <option value="">Select Role</option>
-            <option value="student">Student</option>
-            <option value="teacher">Teacher</option>
-        </select>
-    </div>
+        <p class="text-center text-muted mt-3 small">
+            Learn together. Share knowledge. Grow together.
+        </p>
 
-    <!-- Semester -->
-    <div class="col-12 col-md-6 mb-3" id="semesterField">
-        <label for="semester" class="form-label">Semester</label>
-        <select name="semester" id="semester" class="form-select">
-            <option value="">Select Semester</option>
-            <option value="1">Semester 1</option>
-            <option value="2">Semester 2</option>
-            <option value="3">Semester 3</option>
-            <option value="4">Semester 4</option>
-            <option value="5">Semester 5</option>
-            <option value="6">Semester 6</option>
-            <option value="7">Semester 7</option>
-            <option value="8">Semester 8</option>
-        </select>
     </div>
 
 </div>
 
- <!-- Department Dropdown -->
-            <div class="mb-3">
-                <label for="department" class="form-label">Department</label>
-                <select name="department" id="department" class="form-select" required>
-                    <option value="">Select Department</option>
-                    <option value="CSE">CSE</option>
-                    <option value="IT">IT</option>
-                    <option value="ECE">ECE</option>
-                    <option value="EE">EE</option>
-                    <option value="CIVIL">CIVIL</option>
-                    <option value="MECHANICAL">MECHANICAL</option>
-                    <option value="BCA">BCA</option>
-                    <option value="CSE AI&ML">CSE AI&ML</option>
-                    <option value="CSBS">CSBS</option>
-                </select>
-            </div>
-            <div class="mb-3" id="subjectField" style="display: none;">
-                <label class="form-label">Subjects You Teach</label>
 
-                <div id="subjectsContainer" class="d-flex flex-wrap gap-3">
-                    <!-- subjects will appear here -->
-                </div>
-            </div>
-        
-            <button class="btn btn-success">Sign Up</button>
-
-        </form>
-    </div>
-</div>
-
-<!-- Optional JS: Hide semester if teacher -->
+<!-- JavaScript -->
 <script>
-    const roleSelect = document.getElementById("role");
+
+    const roleSelect = document.querySelectorAll('input[name="role"]');
     const semesterField = document.getElementById("semesterField");
+    const semesterSelect = document.getElementById("semester");
     const subjectField = document.getElementById("subjectField");
     const departmentSelect = document.getElementById("department");
     const subjectsContainer = document.getElementById("subjectsContainer");
 
-    roleSelect.addEventListener("change", () => {
-        if (roleSelect.value === "teacher") {
-            semesterField.style.display = "none";
-            subjectField.style.display = "block";
-        } else {
-            semesterField.style.display = "block";
-            subjectField.style.display = "none";
-            subjectsContainer.innerHTML = "";
-        }
-    });
 
-    departmentSelect.addEventListener("change", async () => {
+    // Get selected role
+    function getSelectedRole() {
+
+        const selectedRole = document.querySelector(
+            'input[name="role"]:checked'
+        );
+
+        return selectedRole ? selectedRole.value : "";
+
+    }
+
+
+    // Show/hide fields based on role
+    function updateRoleFields() {
+
+        const role = getSelectedRole();
+
+        if (role === "teacher") {
+
+            semesterField.style.display = "none";
+            semesterSelect.required = false;
+            semesterSelect.value = "";
+
+            subjectField.style.display = "block";
+
+            loadSubjects();
+
+        } else {
+
+            semesterField.style.display = "block";
+            semesterSelect.required = true;
+
+            subjectField.style.display = "none";
+            subjectsContainer.innerHTML = `
+                <small class="text-muted">
+                    Select your department to load subjects.
+                </small>
+            `;
+
+        }
+
+    }
+
+
+    // Load teacher subjects
+    async function loadSubjects() {
+
         const department = departmentSelect.value;
 
         subjectsContainer.innerHTML = "";
 
-        if (!department || roleSelect.value !== "teacher") {
+        if (!department || getSelectedRole() !== "teacher") {
+
+            subjectsContainer.innerHTML = `
+                <small class="text-muted">
+                    Select your department to load subjects.
+                </small>
+            `;
+
             return;
+
         }
+
+        subjectsContainer.innerHTML = `
+            <small class="text-muted">
+                Loading subjects...
+            </small>
+        `;
 
         try {
-            const response = await fetch(`/departments/${encodeURIComponent(department)}/subjects`);
+
+            const response = await fetch(
+                `/departments/${encodeURIComponent(department)}/subjects`
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to load subjects");
+            }
+
             const subjects = await response.json();
 
-            subjects.forEach((subject, index) => {
-                const safeId = `subject-${index}`;
+            subjectsContainer.innerHTML = "";
 
-                subjectsContainer.innerHTML += `
-                    <div class="form-check">
-                        <input 
-                            class="form-check-input" 
-                            type="checkbox" 
-                            name="subjects" 
-                            value="${subject}" 
-                            id="${safeId}"
-                        >
-                        <label class="form-check-label" for="${safeId}">
-                            ${subject}
-                        </label>
-                    </div>
+            if (!subjects.length) {
+
+                subjectsContainer.innerHTML = `
+                    <small class="text-muted">
+                        No subjects available for this department.
+                    </small>
                 `;
+
+                return;
+
+            }
+
+            subjects.forEach((subject, index) => {
+
+                const wrapper = document.createElement("div");
+                wrapper.className = "form-check";
+
+                const input = document.createElement("input");
+                input.className = "form-check-input";
+                input.type = "checkbox";
+                input.name = "subjects";
+                input.value = subject;
+                input.id = `subject-${index}`;
+
+                const label = document.createElement("label");
+                label.className = "form-check-label";
+                label.htmlFor = input.id;
+                label.textContent = subject;
+
+                wrapper.appendChild(input);
+                wrapper.appendChild(label);
+
+                subjectsContainer.appendChild(wrapper);
+
             });
 
-        } catch (err) {
-            console.log(err);
-            subjectsContainer.innerHTML = `<p class="text-danger">Could not load subjects</p>`;
+        } catch (error) {
+
+            console.error(error);
+
+            subjectsContainer.innerHTML = `
+                <small class="text-danger">
+                    Could not load subjects. Please try again.
+                </small>
+            `;
+
         }
+
+    }
+
+
+    // Role change event
+    roleSelect.forEach(radio => {
+
+        radio.addEventListener("change", updateRoleFields);
+
     });
+
+
+    // Department change event
+    departmentSelect.addEventListener("change", () => {
+
+        if (getSelectedRole() === "teacher") {
+            loadSubjects();
+        }
+
+    });
+
+
+    // Bootstrap validation
+    (() => {
+
+        const forms = document.querySelectorAll(".needs-validation");
+
+        Array.from(forms).forEach(form => {
+
+            form.addEventListener("submit", event => {
+
+                if (!form.checkValidity()) {
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                }
+
+                form.classList.add("was-validated");
+
+            }, false);
+
+        });
+
+    })();
+
+
+    // Initial setup
+    updateRoleFields();
+
 </script>
